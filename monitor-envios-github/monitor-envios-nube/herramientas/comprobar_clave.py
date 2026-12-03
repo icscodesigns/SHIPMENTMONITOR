@@ -9,7 +9,7 @@ La contraseña se pide por teclado y no se ve al escribirla: no queda en el
 historial de la consola ni se manda a ningún sitio. Todo pasa en tu ordenador.
 
     python herramientas/comprobar_clave.py
-    python herramientas/comprobar_clave.py --url https://silab3d.github.io/SHIPMENTMONITOR/
+    python herramientas/comprobar_clave.py --url https://icscodesigns.github.io/SHIPMENTMONITOR/
     python herramientas/comprobar_clave.py --fichero docs/datos.json
 """
 from __future__ import annotations

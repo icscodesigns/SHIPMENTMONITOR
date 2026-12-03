@@ -7,7 +7,7 @@
  *      la pantalla del móvil, con la app cerrada. Es el motivo de que no haga
  *      falta ni Telegram ni email.
  */
-const CACHE = 'shipmentmonitor-v12';
+const CACHE = 'shipmentmonitor-v13';
 const BASICOS = [
   './', 'index.html', 'icono.svg', 'icono-192.png', 'icono-512.png',
   'icono-notificacion-192.png', 'icono-badge-96.png',
@@ -66,7 +66,14 @@ self.addEventListener('fetch', e => {
  * Es un refuerzo, no una garantía: `periodicsync` es «cuando el navegador
  * quiera». Lo que de verdad arranca el día es abrir la app.
  */
-const DATOS_REPO = 'https://raw.githubusercontent.com/SILAB3D/SHIPMENTMONITOR/main/'
+// La cuenta y el repositorio, de la dirección del propio service worker: igual
+// que en index.html, para que un cambio de nombre de la cuenta no lo deje ciego.
+const REPO = (() => {
+  const cuenta = (self.location.hostname.match(/^([^.]+)\.github\.io$/i) || [])[1];
+  const nombre = self.location.pathname.split('/').filter(Boolean)[0];
+  return cuenta && nombre ? `${cuenta}/${nombre}` : 'icscodesigns/SHIPMENTMONITOR';
+})();
+const DATOS_REPO = `https://raw.githubusercontent.com/${REPO}/main/`
                  + 'monitor-envios-github/monitor-envios-nube/docs/datos.json';
 
 async function avisarSiEstaParado(){

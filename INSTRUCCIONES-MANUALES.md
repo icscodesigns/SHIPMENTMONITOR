@@ -14,7 +14,7 @@ puedes hacer tú: pulsar botones en GitHub y en tu móvil. **Unos 20 minutos.**
 El paso 6 de la guía antigua no fallaba por tu culpa. **GitHub solo lee los
 workflows que están en `.github/workflows/` en la raíz del repositorio.**
 
-En tu repositorio `SILAB3D/SHIPMENTMONITOR` el proyecto no está en la raíz: está
+En tu repositorio `icscodesigns/SHIPMENTMONITOR` el proyecto no está en la raíz: está
 metido dos carpetas hacia dentro, en
 `monitor-envios-github/monitor-envios-nube/`. El fichero `monitor.yml` estaba,
 por tanto, en
@@ -133,7 +133,7 @@ aquí el panel está en `monitor-envios-github/monitor-envios-nube/docs`. Con
 No hay nada más que rellenar en esa pantalla. La dirección del panel será:
 
 ```
-https://silab3d.github.io/SHIPMENTMONITOR/
+https://icscodesigns.github.io/SHIPMENTMONITOR/
 ```
 
 ---
@@ -162,7 +162,7 @@ dispositivo.
 
 ### 5.1 · Instalar
 
-Abre `https://silab3d.github.io/SHIPMENTMONITOR/` en el móvil y escribe tu
+Abre `https://icscodesigns.github.io/SHIPMENTMONITOR/` en el móvil y escribe tu
 `CLAVE_PANEL`. Deja marcado «Recordar en este dispositivo».
 
 - **Android (Chrome):** menú ⋮ → **Instalar aplicación** / *Añadir a pantalla de
@@ -275,7 +275,7 @@ comando. La contraseña se teclea a ciegas y no sale del ordenador:
 
 ```powershell
 cd "d:\Documentos - SSD\SCRIPTS\SHIPMENTMONITOR\monitor-envios-github\monitor-envios-nube"
-.\.venv\Scripts\python.exe herramientas\comprobar_clave.py --url https://silab3d.github.io/SHIPMENTMONITOR/
+.\.venv\Scripts\python.exe herramientas\comprobar_clave.py --url https://icscodesigns.github.io/SHIPMENTMONITOR/
 ```
 
 Te dirá cuál de las variantes abre el fichero y, **además, te enseñará el error

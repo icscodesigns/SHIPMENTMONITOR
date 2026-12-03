@@ -750,8 +750,25 @@ async function descifrarTolerante(sobre, password){
  * Si el repositorio no contesta (sin conexión, o alguien que abre el panel de
  * otra copia), se cae con elegancia a la copia local de siempre.
  */
-const REPO_DATOS = 'https://raw.githubusercontent.com/SILAB3D/SHIPMENTMONITOR/main/'
-                 + 'monitor-envios-github/monitor-envios-nube/docs/datos.json';
+/* De qué repositorio sale todo, deducido de la propia dirección del panel.
+ *
+ * Estaba escrito a mano —SILAB3D/SHIPMENTMONITOR— y el día que la cuenta de
+ * GitHub cambió de nombre la app instalada se quedó apuntando a una dirección
+ * muerta. GitHub Pages sirve el panel en https://<cuenta>.github.io/<repo>/, así
+ * que de ahí sale la cuenta y el repositorio: si la cuenta vuelve a cambiar de
+ * nombre, el panel publicado en la dirección nueva ya sabe dónde mirar.
+ *
+ * Servido desde otro sitio (las pruebas en local) se usa el de siempre.
+ */
+const REPO = (() => {
+  const cuenta = (location.hostname.match(/^([^.]+)\.github\.io$/i) || [])[1];
+  const nombre = location.pathname.split('/').filter(Boolean)[0];
+  return cuenta && nombre ? `${cuenta}/${nombre}` : 'icscodesigns/SHIPMENTMONITOR';
+})();
+const RAW_DOCS = `https://raw.githubusercontent.com/${REPO}/main/`
+               + 'monitor-envios-github/monitor-envios-nube/docs/';
+
+const REPO_DATOS = RAW_DOCS + 'datos.json';
 
 async function bajarSobre(){
   for (const url of [REPO_DATOS, 'datos.json']) {
@@ -783,8 +800,7 @@ async function cargarDatos(password){
  * arrancar la vigilancia; quien no, ve un fichero ilegible. El token es de
  * alcance mínimo: este repositorio y solo permiso de Actions.
  */
-const DISPARO_URL = 'https://raw.githubusercontent.com/SILAB3D/SHIPMENTMONITOR/main/'
-                  + 'monitor-envios-github/monitor-envios-nube/docs/disparo.json';
+const DISPARO_URL = RAW_DOCS + 'disparo.json';
 const ULTIMO_DISPARO = 'shipmentmonitor:ultimo-disparo';
 
 async function cargarDisparo(password){
@@ -813,8 +829,7 @@ async function cargarDisparo(password){
  * workflow «Guardar los ajustes», que valida lo que le llega y hace el commit.
  * Tarda unos segundos; mientras tanto la pantalla ya enseña lo elegido.
  */
-const AJUSTES_URL = 'https://raw.githubusercontent.com/SILAB3D/SHIPMENTMONITOR/main/'
-                  + 'monitor-envios-github/monitor-envios-nube/docs/ajustes.json';
+const AJUSTES_URL = RAW_DOCS + 'ajustes.json';
 const AJUSTES_LOCAL = 'shipmentmonitor:ajustes';   // lo último elegido en este aparato
 
 const CLASES_AVISO = [
@@ -933,7 +948,7 @@ async function cargarAjustes(){
   catch (_) { return normalizarAjustes({}); }
 }
 
-const GH_REPO = 'https://api.github.com/repos/SILAB3D/SHIPMENTMONITOR';
+const GH_REPO = 'https://api.github.com/repos/' + REPO;
 const cabecerasGH = token => ({'Authorization': 'Bearer ' + token,
                                'Accept': 'application/vnd.github+json',
                                'X-GitHub-Api-Version': '2022-11-28'});
