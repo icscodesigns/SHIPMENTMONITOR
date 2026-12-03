@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="ShipmentMonitor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
 <!-- Clave pública VAPID: la necesita el navegador para suscribirse a los avisos -->
 <script>
 /* El tema elegido se aplica antes de que se pinte nada: si se hiciera desde
@@ -37,49 +37,76 @@ try{ var _t = localStorage.getItem('shipmentmonitor:tema');
 }
 
 /* ───────────────────────── el sistema ─────────────────────────
-   Dos temas de verdad, no uno oscuro y un apaño. El monitor se mira desde el
-   móvil en un almacén con sol y desde el ordenador a las ocho de la tarde: el
-   claro y el oscuro tienen que estar los dos bien. Se sigue al sistema salvo
-   que se elija a mano (se recuerda en este navegador).
+   Neo-skeuomorfismo: la app como un aparato de laboratorio de un solo
+   material, con la luz cayendo desde arriba. Lo que se pulsa sobresale y se
+   hunde al pulsarlo; lo que se lee va en huecos rebajados o tras un vidrio.
 
-   El color dice algo en esta app y solo se usa para eso: naranja = en marcha,
-   verde = entregado, rojo = atención. El resto es gris. */
+   Dos temas de verdad —polímero blanco y polímero grafito— con el contraste
+   medido: todo texto cumple WCAG AA (4,5:1; 3:1 en tamaños grandes) contra la
+   superficie más desfavorable sobre la que se pinta. Por eso el naranja tiene
+   dos papeles: `--marca` para rellenos y luces, y `--marca-texto` cuando el
+   naranja tiene que leerse. Y la tecla naranja lleva la letra oscura: blanco
+   sobre ese naranja se queda en 3:1.
+
+   El color dice algo y solo se usa para eso: naranja = en marcha,
+   verde = entregado, rojo = atención. El resto es material. */
 :root{
-  --marca:#ea580c; --marca-viva:#f97316; --marca-tenue:#fff1e7; --marca-borde:#fdba8c;
-  --ok:#15803d;   --ok-fondo:#e9f7ee;  --ok-borde:#9ae6b4;
-  --mal:#dc2626;  --mal-fondo:#fdeceb; --mal-borde:#f7b4b0;
+  --marca:#ff5a1f; --marca-viva:#ff8a4c; --marca-texto:#a8380a; --marca-tenue:#ffe8dc; --marca-borde:#ffb08a;
+  --sobre-marca:#1a0b03;
+  --ok:#16a34a; --ok-texto:#15703a; --ok-fondo:#e3f6ea; --ok-borde:#9fdcb6;
+  --mal:#ff3b30; --mal-texto:#b4231a; --mal-fondo:#fde9e7; --mal-borde:#f6b3ad;
 
-  --fondo:#f6f6f7; --lienzo:#ffffff; --lienzo-2:#fafafa; --borde:#e6e6e9; --borde-fuerte:#d4d4d8;
-  --texto:#18181b; --suave:#52525b; --tenue:#8a8a93;
-  --sombra:0 1px 2px rgba(24,24,27,.05), 0 8px 24px -16px rgba(24,24,27,.25);
-  --sombra-alta:0 2px 6px rgba(24,24,27,.07), 0 18px 40px -22px rgba(24,24,27,.35);
+  --fondo:#e9ecf0; --lienzo:#f7f8fa; --lienzo-alto:#ffffff; --lienzo-2:#eef1f4; --hueco:#dfe3e8;
+  --borde:#d6dbe1; --borde-fuerte:#c3c9d1;
+  --texto:#0d0f12; --suave:#454c57; --tenue:#59616d;
+  --vidrio:#111317; --vidrio-alto:#2a2f37; --vidrio-texto:#eef1f5; --vidrio-suave:#a7b0bb;
+
+  --alto:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(15,23,42,.04), 0 0 0 1px rgba(15,23,42,.05),
+         0 1px 2px rgba(15,23,42,.07), 0 8px 16px -6px rgba(15,23,42,.10), 0 22px 36px -22px rgba(15,23,42,.22);
+  --alto-suave:inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(15,23,42,.05), 0 1px 2px rgba(15,23,42,.07),
+         0 6px 12px -6px rgba(15,23,42,.12);
+  --bajo:inset 0 1px 2px rgba(15,23,42,.12), inset 0 2px 6px rgba(15,23,42,.07), 0 1px 0 rgba(255,255,255,.85);
+  --mando:radial-gradient(circle at 50% 30%, #fff, #f1f3f6 70%, #e1e5ea);
+  --sombra:var(--alto); --sombra-alta:var(--alto);
 
   --fuente:'Inter var',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem; --sp-6:2rem;
-  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px;
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
   --ancho:1240px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-tema="claro"]){ color-scheme:dark;
-    --marca:#f97316; --marca-viva:#fb923c; --marca-tenue:#26150a; --marca-borde:#7c3d15;
-    --ok:#4ade80; --ok-fondo:#0d2318; --ok-borde:#1f5136;
-    --mal:#fb7185; --mal-fondo:#2a1116; --mal-borde:#7a2a37;
-    --fondo:#08080a; --lienzo:#111113; --lienzo-2:#17171a; --borde:#26262b; --borde-fuerte:#34343b;
-    --texto:#f4f4f5; --suave:#a2a2ab; --tenue:#71717a;
-    --sombra:0 1px 2px rgba(0,0,0,.6), 0 10px 30px -20px rgba(0,0,0,1);
-    --sombra-alta:0 2px 8px rgba(0,0,0,.7), 0 24px 50px -26px rgba(0,0,0,1);
+    --marca:#ff6a2b; --marca-viva:#ff8f55; --marca-texto:#ff9a66; --marca-tenue:#3a1d0f; --marca-borde:#8a3a14;
+    --sobre-marca:#1a0b03;
+    --ok:#22c55e; --ok-texto:#5ee08f; --ok-fondo:#0f2a1b; --ok-borde:#1f5c38;
+    --mal:#ff453a; --mal-texto:#ff8f86; --mal-fondo:#33130f; --mal-borde:#7d2a23;
+    --fondo:#121418; --lienzo:#1b1e23; --lienzo-alto:#23272d; --lienzo-2:#181b1f; --hueco:#0d0f12;
+    --borde:#2b3037; --borde-fuerte:#3a4049;
+    --texto:#f1f3f5; --suave:#c0c7d0; --tenue:#9aa3ae;
+    --vidrio:#07080a; --vidrio-alto:#1d2127; --vidrio-texto:#f1f3f5; --vidrio-suave:#a7b0bb;
+    --alto:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5),
+           0 10px 22px -10px rgba(0,0,0,.75);
+    --alto-suave:inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(0,0,0,.45), 0 4px 10px -4px rgba(0,0,0,.7);
+    --bajo:inset 0 1px 2px rgba(0,0,0,.7), inset 0 2px 6px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.05);
+    --mando:radial-gradient(circle at 50% 30%, #4a515b, #31363d 70%, #24282e);
   }
 }
 :root[data-tema="oscuro"]{ color-scheme:dark;
-  --marca:#f97316; --marca-viva:#fb923c; --marca-tenue:#26150a; --marca-borde:#7c3d15;
-  --ok:#4ade80; --ok-fondo:#0d2318; --ok-borde:#1f5136;
-  --mal:#fb7185; --mal-fondo:#2a1116; --mal-borde:#7a2a37;
-  --fondo:#08080a; --lienzo:#111113; --lienzo-2:#17171a; --borde:#26262b; --borde-fuerte:#34343b;
-  --texto:#f4f4f5; --suave:#a2a2ab; --tenue:#71717a;
-  --sombra:0 1px 2px rgba(0,0,0,.6), 0 10px 30px -20px rgba(0,0,0,1);
-  --sombra-alta:0 2px 8px rgba(0,0,0,.7), 0 24px 50px -26px rgba(0,0,0,1);
+  --marca:#ff6a2b; --marca-viva:#ff8f55; --marca-texto:#ff9a66; --marca-tenue:#3a1d0f; --marca-borde:#8a3a14;
+  --sobre-marca:#1a0b03;
+  --ok:#22c55e; --ok-texto:#5ee08f; --ok-fondo:#0f2a1b; --ok-borde:#1f5c38;
+  --mal:#ff453a; --mal-texto:#ff8f86; --mal-fondo:#33130f; --mal-borde:#7d2a23;
+  --fondo:#121418; --lienzo:#1b1e23; --lienzo-alto:#23272d; --lienzo-2:#181b1f; --hueco:#0d0f12;
+  --borde:#2b3037; --borde-fuerte:#3a4049;
+  --texto:#f1f3f5; --suave:#c0c7d0; --tenue:#9aa3ae;
+  --vidrio:#07080a; --vidrio-alto:#1d2127; --vidrio-texto:#f1f3f5; --vidrio-suave:#a7b0bb;
+  --alto:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5),
+         0 10px 22px -10px rgba(0,0,0,.75);
+  --alto-suave:inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(0,0,0,.45), 0 4px 10px -4px rgba(0,0,0,.7);
+  --bajo:inset 0 1px 2px rgba(0,0,0,.7), inset 0 2px 6px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.05);
+  --mando:radial-gradient(circle at 50% 30%, #4a515b, #31363d 70%, #24282e);
 }
 
 /* ───────────────────────── base ───────────────────────── */
@@ -92,436 +119,438 @@ body{
 }
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit}
-a{color:var(--marca)}
-:focus-visible{outline:2px solid var(--marca); outline-offset:2px; border-radius:6px}
+a{color:var(--marca-texto)}
+:focus-visible{outline:2px solid var(--marca); outline-offset:3px; border-radius:8px}
 img{max-width:100%}
 
-/* ───────────────────────── piezas ───────────────────────── */
-.tarjeta{background:var(--lienzo); border:1px solid var(--borde); border-radius:var(--r-lg); box-shadow:var(--sombra)}
-.pad{padding:var(--sp-4)}
+/* ───────────────────────── superficies ───────────────────────── */
+/* El color de fondo es el extremo MÁS OSCURO del degradado (en el tema claro)
+   o el más claro (en el oscuro): es contra el que se mide el contraste. */
+.tarjeta{background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); border:0;
+         border-radius:var(--r-lg); box-shadow:var(--alto)}
+.pad{padding:var(--sp-4) calc(var(--sp-4) + 2px)}
 .crece{flex:1 1 auto; min-width:0}
-.vacio{color:var(--tenue); font-size:.88rem; text-align:center; padding:var(--sp-5) var(--sp-3)}
-.titulo-seccion{font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-                color:var(--tenue); margin-bottom:var(--sp-2)}
+.vacio{color:var(--tenue); font-size:.9rem; text-align:center; padding:var(--sp-5) var(--sp-3)}
+.titulo-seccion{font-size:.8rem; font-weight:650; color:var(--suave); margin-bottom:var(--sp-2)}
 
+/* Teclas: sobresalen, se hunden al pulsar y se quedan hundidas si están puestas */
 .btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
-  border:1px solid var(--borde-fuerte); background:var(--lienzo); color:var(--texto);
-  border-radius:999px; padding:.42rem .9rem; font-size:.86rem; font-weight:600;
-  cursor:pointer; white-space:nowrap; text-decoration:none;
-  transition:background .15s ease, border-color .15s ease, transform .08s ease;
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  border:0; background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); color:var(--texto);
+  border-radius:var(--r); padding:.55rem 1rem; font-size:.88rem; font-weight:600;
+  cursor:pointer; white-space:nowrap; text-decoration:none; box-shadow:var(--alto-suave);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.btn:hover{background:var(--lienzo-2); border-color:var(--tenue)}
-.btn:active{transform:translateY(1px)}
-.btn[disabled]{opacity:.55; cursor:default}
-.btn.primario{background:var(--marca); border-color:var(--marca); color:#fff}
-.btn.primario:hover{background:var(--marca-viva); border-color:var(--marca-viva)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active,.btn.elegido,.btn[aria-pressed="true"]{transform:translateY(1px); background:var(--hueco); box-shadow:var(--bajo)}
+.btn.elegido{color:var(--texto)}
+.btn[disabled]{opacity:.6; cursor:default; transform:none}
+.btn.primario{background:var(--marca) linear-gradient(180deg,var(--marca-viva),var(--marca) 60%); color:var(--sobre-marca);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 1px 2px rgba(150,40,0,.3),
+             0 10px 22px -8px color-mix(in srgb, var(--marca) 75%, transparent)}
+.btn.primario:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.25), 0 4px 10px -6px var(--marca)}
+.btn.primario[disabled]{opacity:.85}
 .btn.bloque{width:100%}
-.btn.icono{padding:.42rem; width:2.15rem; height:2.15rem}
+.btn.icono{padding:0; width:2.5rem; height:2.5rem; border-radius:var(--r)}
+.giro{flex:none}
+.girando .giro{animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
 
+/* Luces: un punto que se enciende con el color de su estado */
+.led{display:inline-block; width:8px; height:8px; border-radius:50%; flex:none; background:var(--borde-fuerte)}
+.led.curso,.led.on{background:var(--marca); box-shadow:0 0 0 3px color-mix(in srgb,var(--marca) 18%,transparent), 0 0 10px var(--marca)}
+.led.ok{background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent), 0 0 10px var(--ok)}
+.led.alerta,.led.mal{background:var(--mal); box-shadow:0 0 0 3px color-mix(in srgb,var(--mal) 18%,transparent), 0 0 10px var(--mal)}
+
+/* El estado de un envío: cápsula rebajada con su luz. El texto va en tinta,
+   no en color: la luz ya dice el color, y así se lee en los dos temas. */
 .chip{
-  display:inline-flex; align-items:center; gap:.35rem; font-size:.72rem; font-weight:700;
-  border-radius:999px; padding:.2rem .6rem; border:1px solid var(--borde); color:var(--suave);
-  background:var(--lienzo-2); white-space:nowrap; max-width:min(58%,13rem); flex:none;
+  display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; font-weight:600;
+  border-radius:999px; padding:.3rem .7rem .3rem .55rem; color:var(--texto);
+  background:var(--hueco); box-shadow:var(--bajo); white-space:nowrap; max-width:min(60%,14rem); flex:none;
 }
 .chip span{overflow:hidden; text-overflow:ellipsis}
-.chip .punto{width:.45rem; height:.45rem; border-radius:50%; background:currentColor; flex:none}
-.chip.curso{color:var(--marca); background:var(--marca-tenue); border-color:var(--marca-borde)}
-.chip.ok{color:var(--ok); background:var(--ok-fondo); border-color:var(--ok-borde)}
-.chip.alerta{color:var(--mal); background:var(--mal-fondo); border-color:var(--mal-borde)}
+.chip .punto{width:8px; height:8px; border-radius:50%; flex:none; background:var(--borde-fuerte)}
+.chip.curso .punto{background:var(--marca); box-shadow:0 0 8px var(--marca)}
+.chip.ok .punto{background:var(--ok); box-shadow:0 0 8px var(--ok)}
+.chip.alerta .punto{background:var(--mal); box-shadow:0 0 8px var(--mal)}
 
-.aviso{border-radius:var(--r); padding:var(--sp-3) var(--sp-4); font-size:.88rem; line-height:1.55}
-.aviso.mal{background:var(--mal-fondo); border:1px solid var(--mal-borde); color:var(--mal)}
+.aviso{border-radius:var(--r); padding:var(--sp-3) var(--sp-4); font-size:.9rem; line-height:1.55}
+.aviso.mal{background:var(--mal-fondo); box-shadow:var(--bajo); color:var(--mal-texto)}
 .aviso.mal b{color:inherit}
-.enlace{background:none; border:0; padding:0; color:var(--marca); font-size:.85rem; font-weight:600; cursor:pointer}
+.enlace{background:none; border:0; padding:0; color:var(--marca-texto); font-size:.86rem; font-weight:600; cursor:pointer}
 
 /* ───────────────────────── acceso ───────────────────────── */
 .acceso{min-height:100dvh; display:grid; place-items:center; padding:var(--sp-5)}
-.acceso-caja{width:min(26rem,100%); display:grid; gap:var(--sp-4)}
+.acceso-caja{width:min(26rem,100%); display:grid; gap:var(--sp-4); padding:var(--sp-6) var(--sp-5); border-radius:var(--r-xl)}
 .acceso-cabecera{display:grid; justify-items:center; gap:var(--sp-2); text-align:center; margin-bottom:var(--sp-2)}
-.acceso-cabecera img{width:56px; height:56px}
-.acceso-cabecera h1{font-size:1.5rem; font-weight:700; letter-spacing:-.03em}
-.acceso-cabecera p{color:var(--tenue); font-size:.9rem}
+.acceso-cabecera img{width:60px; height:60px; border-radius:16px;
+                     box-shadow:0 8px 18px -6px color-mix(in srgb,var(--marca) 65%,transparent)}
+.acceso-cabecera h1{font-size:1.6rem; font-weight:700; letter-spacing:-.03em}
+.acceso-cabecera p{color:var(--suave); font-size:.92rem}
 .campo{display:grid; gap:var(--sp-2)}
-.campo label{font-size:.8rem; font-weight:700; color:var(--suave)}
+.campo label{font-size:.84rem; font-weight:600; color:var(--suave)}
 .campo input{
-  width:100%; padding:.65rem .85rem; border:1px solid var(--borde-fuerte); border-radius:var(--r);
-  background:var(--lienzo); color:var(--texto); font:inherit;
+  width:100%; padding:.75rem .9rem; border:0; border-radius:var(--r);
+  background:var(--hueco); box-shadow:var(--bajo); color:var(--texto); font:inherit;
 }
-.campo input:focus{outline:none; border-color:var(--marca); box-shadow:0 0 0 3px var(--marca-tenue)}
-.pista{font-size:.78rem; color:var(--tenue); line-height:1.5}
-.pista code{font-family:var(--mono); font-size:.95em; background:var(--lienzo-2);
-            border:1px solid var(--borde); border-radius:5px; padding:0 .25rem}
-.recordar{display:flex; gap:var(--sp-2); align-items:flex-start; font-size:.85rem; cursor:pointer}
-.recordar span span{display:block; color:var(--tenue); font-size:.78rem; font-weight:400}
+.campo input:focus{outline:2px solid var(--marca); outline-offset:2px}
+.pista{font-size:.8rem; color:var(--tenue); line-height:1.5}
+.pista code{font-family:var(--mono); font-size:.95em; background:var(--hueco); border-radius:6px; padding:0 .3rem}
+.recordar{display:flex; gap:var(--sp-2); align-items:flex-start; font-size:.88rem; cursor:pointer}
+.recordar input{accent-color:var(--marca); width:1.05rem; height:1.05rem; margin-top:.15rem}
+.recordar span span{display:block; color:var(--tenue); font-size:.8rem; font-weight:400}
 .recordar b{font-weight:650}
 
 /* ───────────────────────── esqueleto ───────────────────────── */
-/* La cabecera pegajosa envuelve la barra y las pestañas, para que se queden
-   arriba juntas y no se metan una debajo de otra al desplazar. Sin filtros ni
-   transformaciones: si los tuviera, la barra de pestañas del móvil —que va
-   `fixed` abajo— se posicionaría respecto a ella en vez de a la pantalla. */
+/* Sin filtros ni transformaciones en la cabecera: la barra de pestañas del
+   móvil va `fixed` abajo y vive DENTRO de ella; con un backdrop-filter se
+   posicionaría respecto a la cabecera en vez de a la pantalla. */
 .cabecera{position:sticky; top:0; z-index:30}
-.barra{
-  background:color-mix(in srgb, var(--fondo) 88%, transparent);
-  backdrop-filter:saturate(1.6) blur(12px); border-bottom:1px solid var(--borde);
-}
+.barra{background:color-mix(in srgb, var(--fondo) 94%, transparent);
+       box-shadow:0 1px 0 color-mix(in srgb, var(--borde) 70%, transparent)}
 .barra-int{max-width:var(--ancho); margin:0 auto; padding:var(--sp-3) var(--sp-4);
            display:flex; align-items:center; gap:var(--sp-3)}
-.marca-app{display:flex; align-items:center; gap:var(--sp-2); min-width:0; overflow:hidden}
-.marca-app img{width:26px; height:26px; flex:none}
-.marca-app h1{font-size:1rem; font-weight:700; letter-spacing:-.025em; white-space:nowrap;
-              overflow:hidden; text-overflow:ellipsis}
+.marca-app{display:flex; align-items:center; gap:var(--sp-3); min-width:0; overflow:hidden}
+.marca-app img{width:40px; height:40px; flex:none; border-radius:12px;
+               box-shadow:0 6px 14px -5px color-mix(in srgb,var(--marca) 60%,transparent)}
+.marca-app h1{font-size:1.05rem; font-weight:650; letter-spacing:-.02em; white-space:nowrap;
+              overflow:hidden; text-overflow:ellipsis; line-height:1.15}
+.marca-app h1 small{display:block; font-size:.78rem; font-weight:450; color:var(--suave); letter-spacing:0}
 .acciones{display:flex; gap:var(--sp-2); align-items:center; flex-wrap:wrap; min-width:0}
 .barra-int .acciones{flex-wrap:nowrap; flex:none}
-.contenido{max-width:var(--ancho); margin:0 auto; padding:var(--sp-4); display:grid; gap:var(--sp-4)}
+.contenido{max-width:var(--ancho); margin:0 auto; padding:var(--sp-5) var(--sp-4) var(--sp-6); display:grid; gap:var(--sp-5)}
 
-/* ─────────── cabecera del día: la respuesta de un vistazo ───────────
-   Es lo primero y lo más grande porque es la pregunta que trae aquí a
-   cualquiera: ¿hay algo que mirar ahora mismo? */
-.jornada{display:grid; gap:var(--sp-4); padding:var(--sp-5) var(--sp-4)}
-.jornada-titular{display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap}
-.faro{width:.85rem; height:.85rem; border-radius:50%; flex:none; background:var(--ok); position:relative}
-.faro::after{content:''; position:absolute; inset:-5px; border-radius:50%;
-             border:2px solid currentColor; opacity:.25}
-.faro.curso{background:var(--marca); color:var(--marca)}
-.faro.ok{background:var(--ok); color:var(--ok)}
-.faro.alerta{background:var(--mal); color:var(--mal); animation:latir 2s ease-in-out infinite}
-@keyframes latir{0%,100%{box-shadow:0 0 0 0 var(--mal-fondo)} 50%{box-shadow:0 0 0 7px transparent}}
-.jornada h2{font-size:1.4rem; font-weight:700; letter-spacing:-.03em; line-height:1.2}
-.jornada .cuando{margin-left:auto; font-size:.8rem; color:var(--tenue); white-space:nowrap}
+/* ─────────── la fila de instrumentos: la respuesta de un vistazo ───────────
+   Un vidrio con la cifra que importa, un anillo con las comprobaciones del
+   día y cuatro teclas que son a la vez contadores y filtros. */
+.instrumentos{display:grid; grid-template-columns:minmax(0,1fr) 13.5rem minmax(0,19rem); gap:var(--sp-4)}
+.vidrio{position:relative; overflow:hidden; border-radius:var(--r-xl); padding:1.25rem 1.4rem;
+        display:grid; align-content:space-between; gap:var(--sp-4); min-height:13rem; color:var(--vidrio-texto);
+        background:var(--vidrio) radial-gradient(120% 120% at 88% 0, var(--vidrio-alto) 0, var(--vidrio) 58%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.05),
+                   0 1px 2px rgba(15,23,42,.25), 0 22px 40px -20px rgba(15,23,42,.55)}
+.vidrio::before{content:''; position:absolute; right:-70px; top:-90px; width:290px; height:290px; border-radius:50%;
+                background:radial-gradient(circle, color-mix(in srgb,var(--marca) 30%,transparent), transparent 65%); pointer-events:none}
+.vidrio.alerta::before{background:radial-gradient(circle, color-mix(in srgb,var(--mal) 30%,transparent), transparent 65%)}
+.vidrio.ok::before{background:radial-gradient(circle, color-mix(in srgb,var(--ok) 24%,transparent), transparent 65%)}
+.vidrio::after{content:''; position:absolute; inset:0; background:linear-gradient(155deg,rgba(255,255,255,.08),transparent 38%); pointer-events:none}
+.vidrio > *{position:relative; z-index:1}
+.vidrio-linea{display:flex; justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;
+              font-size:.82rem; color:var(--vidrio-suave)}
+.vidrio-linea .mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.02em; display:inline-flex; align-items:center; gap:.5rem}
+.grande{display:flex; align-items:baseline; gap:.9rem; flex-wrap:wrap}
+.grande b{font-size:clamp(3.6rem, 7vw, 5.6rem); line-height:.85; font-weight:650; letter-spacing:-.055em;
+          color:#fff; font-variant-numeric:tabular-nums}
+.grande span{font-size:clamp(1.1rem, 2vw, 1.35rem); font-weight:500; letter-spacing:-.015em; color:var(--vidrio-texto)}
+.fases{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.fases i{height:4px; border-radius:2px; background:rgba(255,255,255,.14); transition:background .3s, box-shadow .3s}
+.fases i.on{background:var(--marca); box-shadow:0 0 10px var(--marca)}
+.fases i.ok{background:var(--ok); box-shadow:0 0 10px var(--ok)}
+.fases i.mal{background:var(--mal); box-shadow:0 0 10px var(--mal)}
+.fases i.ahora{animation:parpadeo 1.1s ease-in-out infinite}
+@keyframes parpadeo{50%{opacity:.45}}
 
-/* Las cifras son los filtros: se tocan, no solo se leen */
-.cifras{display:flex; gap:var(--sp-2); flex-wrap:wrap}
+.anillo{border-radius:var(--r-xl); display:grid; place-items:center; padding:var(--sp-3)}
+.anillo .arco{transition:stroke-dashoffset .8s cubic-bezier(.3,1,.4,1)}
+.anillo-caja{position:relative; width:100%; max-width:12rem; aspect-ratio:1}
+.anillo-caja svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.perilla{position:absolute; inset:22%; border-radius:50%; background:var(--mando); display:grid; place-content:center;
+         text-align:center; gap:.1rem; padding:.3rem;
+         box-shadow:0 0 0 1px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.6), 0 8px 18px -6px rgba(15,23,42,.35)}
+.perilla b{font-size:1.45rem; font-weight:650; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums}
+.perilla span{font-size:.74rem; color:var(--suave); line-height:1.2}
+
+.cifras{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-3)}
 .cifra{
-  flex:1 1 7rem; min-width:0; display:grid; gap:.1rem; text-align:left; cursor:pointer;
-  background:var(--lienzo-2); border:1px solid var(--borde); border-radius:var(--r);
-  padding:var(--sp-3); transition:border-color .15s ease, background .15s ease;
+  display:grid; align-content:space-between; gap:var(--sp-3); text-align:left; cursor:pointer; min-width:0;
+  border:0; border-radius:var(--r-lg); padding:.85rem 1rem; color:var(--texto);
+  background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); box-shadow:var(--alto);
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
 }
-.cifra:hover{border-color:var(--borde-fuerte)}
-.cifra b{font-size:1.55rem; font-weight:750; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1}
-.cifra span{font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--tenue)}
-.cifra.activa{background:var(--lienzo); border-color:var(--marca); box-shadow:0 0 0 3px var(--marca-tenue)}
-.cifra.curso b{color:var(--marca)} .cifra.ok b{color:var(--ok)} .cifra.alerta b{color:var(--mal)}
+.cifra:hover{transform:translateY(-1px)}
+.cifra b{font-size:1.9rem; font-weight:650; letter-spacing:-.045em; font-variant-numeric:tabular-nums; line-height:1}
+.cifra span{display:flex; align-items:center; gap:.5rem; font-size:.82rem; font-weight:550; color:var(--suave)}
+.cifra.activa{transform:translateY(1px); background:var(--hueco); box-shadow:var(--bajo)}
 
 .buscador{position:relative; display:flex; align-items:center}
 .buscador input{
-  width:100%; padding:.5rem .9rem .5rem 2.1rem; border:1px solid var(--borde);
-  border-radius:999px; background:var(--lienzo-2); color:var(--texto); font:inherit; font-size:.88rem;
+  width:100%; padding:.7rem 1rem .7rem 2.4rem; border:0; border-radius:999px;
+  background:var(--hueco); box-shadow:var(--bajo); color:var(--texto); font:inherit; font-size:.92rem;
 }
-.buscador input:focus{outline:none; border-color:var(--marca); background:var(--lienzo)}
-.buscador .lupa{position:absolute; left:.8rem; color:var(--tenue); pointer-events:none; display:flex}
+.buscador input::placeholder{color:var(--tenue); opacity:1}
+.buscador input:focus{outline:2px solid var(--marca); outline-offset:2px}
+.buscador .lupa{position:absolute; left:.95rem; color:var(--tenue); pointer-events:none; display:flex}
 
 /* ───────────────────────── secciones ───────────────────────── */
 .seccion{display:grid; gap:var(--sp-3)}
 .seccion-cab{display:flex; align-items:center; gap:var(--sp-2); width:100%; text-align:left;
-             background:none; border:0; padding:0; cursor:pointer}
-.seccion-cab h2{font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--tenue)}
-.seccion.primaria .seccion-cab h2{color:var(--texto); font-size:.9rem; letter-spacing:.01em; text-transform:none}
-.cuenta{font-size:.72rem; font-weight:700; color:var(--suave); background:var(--lienzo-2);
-        border:1px solid var(--borde); border-radius:999px; padding:.05rem .5rem; font-variant-numeric:tabular-nums}
+             background:none; border:0; padding:0 .25rem; cursor:pointer}
+.seccion-cab h2{font-size:.9rem; font-weight:650; color:var(--suave)}
+.seccion.primaria .seccion-cab h2{color:var(--texto); font-size:1.25rem; letter-spacing:-.025em}
+.cuenta{font-size:.78rem; font-weight:650; color:var(--texto); background:var(--hueco); box-shadow:var(--bajo);
+        border-radius:999px; padding:.12rem .6rem; font-variant-numeric:tabular-nums}
 .raya{flex:1 1 auto; height:1px; background:var(--borde); min-width:1rem}
-.flecha{color:var(--tenue); font-size:.65rem; transition:transform .18s ease}
+.flecha{color:var(--tenue); font-size:.7rem; transition:transform .18s ease}
 .seccion-cab[aria-expanded="true"] .flecha{transform:rotate(90deg)}
 
 /* ───────────────────────── tarjeta de envío ─────────────────────────
    El titular es el DESTINATARIO, no el número de albarán: nadie reconoce
    «0280010370017025111854», y a todo el mundo le dice algo «Hospital Severo
    Ochoa». El número queda abajo, que es donde se busca cuando hace falta. */
-.rejilla{display:grid; gap:var(--sp-3);
-         grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.rejilla{display:grid; gap:var(--sp-4); grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr))}
 .envio{
-  display:flex; flex-direction:column; gap:var(--sp-3); padding:var(--sp-4); min-width:0; text-align:left; width:100%;
-  background:var(--lienzo); border:1px solid var(--borde); border-radius:var(--r-lg);
-  box-shadow:var(--sombra); cursor:pointer; position:relative; overflow:hidden;
-  transition:box-shadow .18s ease, border-color .18s ease, transform .18s ease;
-  animation:entrar .3s ease both;
+  display:flex; flex-direction:column; gap:var(--sp-3); padding:1.1rem 1.25rem 1rem; min-width:0; text-align:left; width:100%;
+  background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); border:0; border-radius:var(--r-lg);
+  box-shadow:var(--alto); cursor:pointer; position:relative;
+  transition:transform .18s ease; animation:entrar .3s ease both;
 }
 @keyframes entrar{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-/* La desplegada se queda con la fila entera. Si compartiera fila con las demás,
-   estirarlas hasta su altura las dejaba de mil y pico píxeles con el contenido
-   arriba y un desierto debajo. Así, además, el recorrido y la tabla de datos
-   respiran a lo ancho. */
 .envio.abierta{grid-column:1/-1}
-.envio:hover{box-shadow:var(--sombra-alta); border-color:var(--borde-fuerte)}
-.envio::before{content:''; position:absolute; inset:0 auto 0 0; width:3px; background:var(--borde-fuerte)}
-.envio.curso::before{background:var(--marca)}
-.envio.ok::before{background:var(--ok)}
-.envio.alerta::before{background:var(--mal)}
-
-/* min-width:0 en cascada: sin esto, un destinatario largo estira la celda de la
-   rejilla y el contenido se sale de la tarjeta en pantallas intermedias. */
-.envio-cuerpo{display:flex; flex-direction:column; gap:var(--sp-3); flex:1 1 auto;
-              min-width:0; text-align:left;
-              background:none; border:0; padding:0; cursor:pointer; color:inherit}
-.envio > *{min-width:0}
-.envio-cuerpo > *{min-width:0}
+.envio:hover{transform:translateY(-2px)}
+.envio-cuerpo{display:flex; flex-direction:column; gap:var(--sp-3); flex:1 1 auto; min-width:0; text-align:left;
+              background:none; border:0; padding:0; cursor:pointer; color:inherit; border-radius:var(--r)}
+.envio > *, .envio-cuerpo > *{min-width:0}
 .envio-cab{display:flex; gap:var(--sp-3); align-items:flex-start; justify-content:space-between; min-width:0}
 .envio-quien{min-width:0; display:grid; gap:.1rem}
-.envio-quien b{font-size:1rem; font-weight:650; letter-spacing:-.01em; line-height:1.3; overflow-wrap:anywhere}
-.envio-quien span{font-size:.8rem; color:var(--tenue)}
-
-/* Ruta: de dónde sale y a dónde va, en una línea que se lee de un golpe */
-.ruta{display:flex; align-items:center; gap:var(--sp-2); font-size:.78rem; color:var(--suave); min-width:0}
+.envio-quien b{font-size:1.05rem; font-weight:650; letter-spacing:-.015em; line-height:1.3; overflow-wrap:anywhere}
+.envio-quien span{font-size:.84rem; color:var(--suave)}
+.ruta{display:flex; align-items:center; gap:var(--sp-2); font-size:.84rem; color:var(--suave); min-width:0}
 .ruta i{font-style:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
-.ruta .hacia{color:var(--tenue); flex:none}
+.ruta .hacia{flex:none; display:grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%;
+             background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); box-shadow:var(--alto-suave);
+             color:var(--suave); font-size:.8rem}
 
-/* Progreso: una barra con sus hitos y la hora de cada uno */
-.pasos{display:grid; gap:.4rem}
-.via{display:flex; align-items:center; gap:0}
-.nodo{width:.7rem; height:.7rem; border-radius:50%; flex:none; background:var(--borde-fuerte);
-      border:2px solid var(--lienzo); box-shadow:0 0 0 1px var(--borde-fuerte)}
-.tramo{flex:1 1 auto; height:2px; background:var(--borde-fuerte); min-width:.5rem}
-.nodo.hecho{background:var(--marca); box-shadow:0 0 0 1px var(--marca)}
-.tramo.hecho{background:var(--marca)}
-.envio.ok .nodo.hecho{background:var(--ok); box-shadow:0 0 0 1px var(--ok)}
-.envio.ok .tramo.hecho{background:var(--ok)}
-.nodo.aqui{width:1rem; height:1rem; background:var(--lienzo); border:3px solid var(--marca);
-           box-shadow:0 0 0 3px var(--marca-tenue)}
-.envio.ok .nodo.aqui{border-color:var(--ok); box-shadow:0 0 0 3px var(--ok-fondo); background:var(--ok)}
-.envio.alerta .nodo.hecho{background:var(--mal); box-shadow:0 0 0 1px var(--mal)}
-.envio.alerta .tramo.hecho{background:var(--mal)}
-.envio.alerta .nodo.aqui{border-color:var(--mal); box-shadow:0 0 0 3px var(--mal-fondo); background:var(--lienzo)}
-.etiquetas{display:flex; justify-content:space-between; gap:.15rem}
-.etiquetas > div{flex:1 1 0; min-width:0; text-align:center; display:grid; gap:.05rem}
-.etiquetas > div:first-child{text-align:left} .etiquetas > div:last-child{text-align:right}
-.etiquetas .etq{font-size:.62rem; font-weight:700; color:var(--tenue); letter-spacing:.02em}
-.etiquetas .hora{font-size:.6rem; color:var(--tenue); font-variant-numeric:tabular-nums; opacity:.85}
-.etiquetas .marcado .etq{color:var(--suave)}
+/* Progreso: una ranura con su mando parado en el paso actual */
+.pasos{display:grid; gap:.55rem; padding-top:.25rem}
+.ranura{position:relative; height:10px; border-radius:5px; background:var(--hueco); box-shadow:var(--bajo)}
+.ranura i{position:absolute; left:0; top:2px; bottom:2px; border-radius:4px;
+          background:linear-gradient(90deg,var(--marca-viva),var(--marca)); box-shadow:0 0 10px color-mix(in srgb,var(--marca) 50%,transparent)}
+.envio.ok .ranura i{background:linear-gradient(90deg,color-mix(in srgb,var(--ok) 55%,#fff),var(--ok)); box-shadow:0 0 10px color-mix(in srgb,var(--ok) 45%,transparent)}
+.envio.alerta .ranura i{background:linear-gradient(90deg,color-mix(in srgb,var(--mal) 55%,#fff),var(--mal)); box-shadow:0 0 10px color-mix(in srgb,var(--mal) 45%,transparent)}
+.mando{position:absolute; top:50%; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%;
+       background:var(--mando); box-shadow:0 0 0 1px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.18), 0 6px 12px -4px rgba(15,23,42,.28)}
+.mando::after{content:''; position:absolute; inset:8px; border-radius:50%; background:var(--marca)}
+.envio.ok .mando::after{background:var(--ok)} .envio.alerta .mando::after{background:var(--mal)}
+.etiquetas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.15rem; text-align:center}
+.etiquetas > div{min-width:0; display:grid; gap:.05rem}
+.etiquetas .etq{font-size:.76rem; color:var(--suave); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.etiquetas .hora{display:grid; font-family:var(--mono); font-size:.76rem; line-height:1.35; color:var(--texto); font-variant-numeric:tabular-nums}
+.etiquetas .pendiente .hora{color:var(--tenue)}
 
 .envio-pie{display:flex; align-items:center; gap:var(--sp-2); justify-content:space-between; min-width:0; flex-wrap:wrap;
-           margin-top:auto; border-top:1px solid var(--borde); padding-top:var(--sp-2);
-           font-size:.75rem; color:var(--tenue)}
-.envio-ref{font-family:var(--mono); font-size:.7rem; letter-spacing:-.02em; overflow-wrap:anywhere}
+           margin-top:auto; padding-top:var(--sp-2); font-size:.8rem; color:var(--suave);
+           border-top:1px solid color-mix(in srgb,var(--borde) 80%,transparent)}
+.envio-ref{font-family:var(--mono); font-size:.76rem; overflow-wrap:anywhere}
 
 /* Detalle desplegado */
-.detalle{display:grid; gap:var(--sp-4); border-top:1px solid var(--borde); padding-top:var(--sp-3); min-width:0}
+.detalle{display:grid; gap:var(--sp-4); border-top:1px solid var(--borde); padding-top:var(--sp-4); min-width:0}
 .detalle > *{min-width:0}
-.datos{display:grid; grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr)); gap:var(--sp-2) var(--sp-3)}
-.dato span{display:block; font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--tenue); font-weight:700}
-.dato b{font-weight:550; font-size:.85rem; overflow-wrap:anywhere}
+.datos{display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:var(--sp-2)}
+.dato{padding:.55rem .7rem; border-radius:var(--r-sm); background:var(--hueco); box-shadow:var(--bajo)}
+.dato span{display:block; font-size:.74rem; color:var(--suave); font-weight:550}
+.dato b{font-weight:550; font-size:.88rem; overflow-wrap:anywhere}
 .recorrido{display:grid; min-width:0}
 .recorrido-item{display:grid; grid-template-columns:auto 1fr; gap:var(--sp-3); min-width:0}
 .recorrido-hilo{display:grid; justify-items:center}
-.recorrido-punto{width:.5rem; height:.5rem; border-radius:50%; background:var(--borde-fuerte); margin-top:.35rem}
-.recorrido-item:first-child .recorrido-punto{background:var(--marca); box-shadow:0 0 0 3px var(--marca-tenue)}
+.recorrido-punto{width:.6rem; height:.6rem; border-radius:50%; background:var(--borde-fuerte); margin-top:.35rem}
+.recorrido-item:first-child .recorrido-punto{background:var(--marca); box-shadow:0 0 8px var(--marca)}
 .recorrido-raya{width:2px; flex:1; min-height:1rem; background:var(--borde); justify-self:center}
 .recorrido-item:last-child .recorrido-raya{background:transparent}
 .recorrido-texto{padding-bottom:var(--sp-3); min-width:0}
-.recorrido-texto time{display:block; font-size:.68rem; color:var(--tenue); font-variant-numeric:tabular-nums}
-.recorrido-texto b{display:block; font-size:.82rem; font-weight:600; overflow-wrap:anywhere}
-.recorrido-texto span{font-size:.74rem; color:var(--tenue)}
+.recorrido-texto time{display:block; font-family:var(--mono); font-size:.76rem; color:var(--suave); font-variant-numeric:tabular-nums}
+.recorrido-texto b{display:block; font-size:.88rem; font-weight:600; overflow-wrap:anywhere}
+.recorrido-texto span{font-size:.8rem; color:var(--suave)}
 .hist{display:grid; gap:var(--sp-2)}
-.hist-item{display:flex; gap:var(--sp-2); font-size:.8rem; color:var(--suave)}
-.hist-item time{color:var(--tenue); flex:none; font-variant-numeric:tabular-nums}
+.hist-item{display:flex; gap:var(--sp-3); font-size:.86rem; color:var(--suave)}
+.hist-item time{color:var(--suave); flex:none; font-family:var(--mono); font-size:.8rem; font-variant-numeric:tabular-nums}
 
 /* ───────────────────────── novedades ───────────────────────── */
 .novedad{display:flex; gap:var(--sp-3); padding:var(--sp-3) 0; border-bottom:1px solid var(--borde); min-width:0}
 .novedad:last-child{border-bottom:0; padding-bottom:0}
-.novedad .marca{width:1.6rem; height:1.6rem; border-radius:50%; display:grid; place-items:center; flex:none;
-                background:var(--marca-tenue); color:var(--marca); font-weight:800; font-size:.8rem}
+.novedad .marca{width:2rem; height:2rem; border-radius:50%; display:grid; place-items:center; flex:none;
+                background:var(--hueco); box-shadow:var(--bajo); color:var(--marca-texto); font-weight:800; font-size:.9rem}
 .novedad .txt{min-width:0}
-.novedad .txt b{font-size:.85rem; font-weight:650; display:block; overflow-wrap:anywhere}
-.novedad .txt p{font-size:.8rem; color:var(--suave); margin:.1rem 0}
-.novedad .txt time{font-size:.72rem; color:var(--tenue)}
+.novedad .txt b{font-size:.92rem; font-weight:650; display:block; overflow-wrap:anywhere}
+.novedad .txt p{font-size:.86rem; color:var(--suave); margin:.1rem 0}
+.novedad .txt time{font-family:var(--mono); font-size:.76rem; color:var(--suave)}
 
 /* ─────────── avisos push ─────────── */
-.push{padding:var(--sp-3) var(--sp-4)}
-.push h2{font-size:.95rem; margin:0 0 var(--sp-2)}
-.push p{margin:0 0 var(--sp-3); font-size:.86rem; color:var(--suave); line-height:1.55}
-.push ol{margin:0 0 var(--sp-3); padding-left:1.15rem; font-size:.85rem; color:var(--suave); line-height:1.7}
-.push ol code{font-family:var(--mono); background:var(--lienzo-2); border:1px solid var(--borde);
-              border-radius:5px; padding:0 .25rem}
+.push{padding:var(--sp-4) calc(var(--sp-4) + 2px)}
+.push h2{font-size:1rem; margin:0 0 var(--sp-2)}
+.push p{margin:0 0 var(--sp-3); font-size:.9rem; color:var(--suave); line-height:1.55}
+.push ol{margin:0 0 var(--sp-3); padding-left:1.15rem; font-size:.88rem; color:var(--suave); line-height:1.7}
+.push ol code{font-family:var(--mono); background:var(--hueco); border-radius:6px; padding:0 .3rem; color:var(--texto)}
 .push-linea{display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap}
-.push-txt{flex:1 1 14rem; min-width:0; font-size:.86rem; color:var(--suave); line-height:1.4}
+.push-txt{flex:1 1 14rem; min-width:0; font-size:.9rem; color:var(--suave); line-height:1.45}
 .push-txt b{color:var(--texto); font-weight:650}
-.push-txt small{display:block; font-size:.78rem; color:var(--tenue)}
+.push-txt small{display:block; font-size:.8rem; color:var(--tenue)}
 .push .acciones-push{display:flex; flex-wrap:wrap; gap:var(--sp-2); align-items:center}
-.push.hecho{display:flex; align-items:center; gap:var(--sp-2); font-size:.86rem; color:var(--suave)}
-.push.hecho .punto{width:8px; height:8px; border-radius:50%; background:var(--ok); flex:none}
-.suscripcion{width:100%; min-height:6rem; font-family:var(--mono); font-size:.7rem; padding:var(--sp-2);
-             border:1px solid var(--borde); border-radius:var(--r); background:var(--lienzo-2);
+.push.hecho{display:flex; align-items:center; gap:var(--sp-2); font-size:.9rem; color:var(--suave)}
+.push.hecho .punto{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px var(--ok); flex:none}
+.suscripcion{width:100%; min-height:6rem; font-family:var(--mono); font-size:.76rem; padding:var(--sp-3);
+             border:0; border-radius:var(--r); background:var(--hueco); box-shadow:var(--bajo);
              color:var(--suave); resize:vertical; margin-bottom:var(--sp-3)}
 
-/* ─────────── prueba de avisos ─────────── */
+/* ─────────── prueba de avisos y métricas ─────────── */
 .prueba{display:grid; gap:var(--sp-3)}
-.prueba-lista{display:grid; gap:.4rem; margin:0; padding:0; list-style:none}
-.prueba-lista li{display:grid; grid-template-columns:1.1rem 1fr; gap:var(--sp-2); font-size:.84rem; align-items:baseline}
-.prueba-lista .marca-ok{color:var(--ok); font-weight:800}
-.prueba-lista .marca-mal{color:var(--mal); font-weight:800}
+.prueba-lista{display:grid; gap:.45rem; margin:0; padding:0; list-style:none}
+.prueba-lista li{display:grid; grid-template-columns:1.1rem 1fr; gap:var(--sp-2); font-size:.88rem; align-items:baseline}
+.prueba-lista .marca-ok,.ejec .marca-ok{color:var(--ok-texto); font-weight:800}
+.prueba-lista .marca-mal,.ejec .marca-mal{color:var(--mal-texto); font-weight:800}
 .prueba-lista .marca-esp{color:var(--tenue)}
-.prueba-lista small{display:block; color:var(--tenue); font-size:.76rem; overflow-wrap:anywhere}
-.metricas{display:grid; gap:var(--sp-2); grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
-.metrica{display:grid; gap:.1rem; padding:var(--sp-3); background:var(--lienzo-2);
-         border:1px solid var(--borde); border-radius:var(--r)}
-.metrica span{font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--tenue); font-weight:700}
-.metrica b{font-size:1.2rem; font-weight:700; font-variant-numeric:tabular-nums}
-.metrica small{font-size:.74rem; color:var(--suave)}
-.envio-sub{font-size:.82rem; color:var(--suave); overflow-wrap:anywhere}
+.prueba-lista small{display:block; color:var(--tenue); font-size:.8rem; overflow-wrap:anywhere}
+.metricas{display:grid; gap:var(--sp-3); grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.metrica{display:grid; gap:.15rem; padding:var(--sp-3) var(--sp-4); border-radius:var(--r);
+         background:var(--hueco); box-shadow:var(--bajo)}
+.metrica span{font-size:.78rem; color:var(--suave); font-weight:550}
+.metrica b{font-size:1.35rem; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.metrica small{font-size:.78rem; color:var(--suave)}
+.envio-sub{font-size:.88rem; color:var(--suave); overflow-wrap:anywhere}
 
-/* Historial de ejecuciones: una línea por comprobación, la última arriba */
 .ejecuciones{display:grid; margin:0; padding:0; list-style:none}
-.ejec{display:flex; align-items:baseline; gap:var(--sp-2); min-width:0;
-      padding:.4rem 0; border-bottom:1px solid var(--borde); font-size:.82rem}
+.ejec{display:flex; align-items:baseline; gap:var(--sp-3); min-width:0;
+      padding:.5rem 0; border-bottom:1px solid var(--borde); font-size:.86rem}
 .ejec:last-child{border-bottom:0}
-.ejec time{flex:none; color:var(--suave); font-variant-numeric:tabular-nums}
-.ejec .res{flex:1 1 auto; min-width:0; color:var(--tenue); overflow-wrap:anywhere}
+.ejec time{flex:none; color:var(--suave); font-family:var(--mono); font-size:.8rem; font-variant-numeric:tabular-nums}
+.ejec .res{flex:1 1 auto; min-width:0; color:var(--suave); overflow-wrap:anywhere}
 .ejec .res b{color:var(--texto); font-weight:650}
-.ejec .marca-ok{color:var(--ok); font-weight:800}
-.ejec .marca-mal{color:var(--mal); font-weight:800}
 
-/* El ajuste elegido, marcado sin sacarlo de la fila de botones */
-.btn.elegido{background:var(--marca-tenue); border-color:var(--marca); color:var(--marca)}
-
-/* ───────────────────────── ajustes ─────────────────────────
-   Dos trastos nuevos y nada más: un interruptor y una rejilla de horas. El
-   resto de la pestaña se apaña con las tarjetas y los botones de siempre. */
-
-/* El interruptor. Es una casilla de verdad debajo —se navega con el tabulador y
-   lo lee el lector de pantalla—; lo que se ve es el carril. */
-.opcion{display:flex; align-items:center; gap:var(--sp-3); padding:.55rem 0;
-        border-bottom:1px solid var(--borde); cursor:pointer}
+/* ───────────────────────── ajustes ───────────────────────── */
+/* El interruptor: casilla de verdad debajo —tabulador y lector de pantalla—;
+   lo que se ve es un carril rebajado y un mando que se desliza. */
+.opcion{display:flex; align-items:center; gap:var(--sp-3); padding:.7rem 0;
+        border-bottom:1px solid var(--borde); cursor:pointer; position:relative}
 .opcion:last-child{border-bottom:0}
-.opcion .txt{flex:1 1 auto; min-width:0; font-size:.88rem; font-weight:600}
-.opcion .txt small{display:block; font-weight:400; font-size:.78rem; color:var(--tenue); line-height:1.45}
+.opcion .txt{flex:1 1 auto; min-width:0; font-size:.92rem; font-weight:600}
+.opcion .txt small{display:block; font-weight:400; font-size:.82rem; color:var(--tenue); line-height:1.45}
 .opcion input{position:absolute; opacity:0; width:0; height:0}
-.carril{width:2.35rem; height:1.35rem; border-radius:999px; background:var(--borde-fuerte); flex:none;
-        position:relative; transition:background .16s ease}
-.carril::after{content:''; position:absolute; top:.17rem; left:.17rem; width:1rem; height:1rem;
-               border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3);
-               transition:transform .16s ease}
-.opcion input:checked + .carril{background:var(--marca)}
-.opcion input:checked + .carril::after{transform:translateX(1rem)}
-.opcion input:focus-visible + .carril{box-shadow:0 0 0 3px var(--marca-tenue)}
+.carril{width:3.2rem; height:1.9rem; border-radius:999px; background:var(--hueco); box-shadow:var(--bajo); flex:none;
+        position:relative; transition:background .2s ease}
+.carril::after{content:''; position:absolute; top:3px; left:3px; width:calc(1.9rem - 6px); height:calc(1.9rem - 6px);
+               border-radius:50%; background:var(--mando);
+               box-shadow:0 1px 2px rgba(15,23,42,.25), 0 4px 8px -2px rgba(15,23,42,.3);
+               transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.opcion input:checked + .carril{background:linear-gradient(180deg,var(--marca),var(--marca-viva));
+                                box-shadow:inset 0 1px 3px rgba(120,30,0,.35), 0 0 14px -2px color-mix(in srgb,var(--marca) 60%,transparent)}
+.opcion input:checked + .carril::after{transform:translateX(1.3rem)}
+.opcion input:focus-visible + .carril{outline:2px solid var(--marca); outline-offset:3px}
 .opcion.apagada .txt{color:var(--tenue)}
 
-/* Una configuración de horario: nombre, días y tramos. */
-.horario{display:grid; gap:var(--sp-3); padding:var(--sp-3); border:1px solid var(--borde);
-         border-radius:var(--r); background:var(--lienzo-2)}
-.horario.apagado{opacity:.62}
+.horario{display:grid; gap:var(--sp-3); padding:var(--sp-4); border-radius:var(--r-lg);
+         background:var(--lienzo-2); box-shadow:var(--bajo)}
+.horario.apagado{opacity:.7}
 .horario-cab{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap}
 .horario-cab input[type="text"]{
-  flex:1 1 8rem; min-width:0; font:inherit; font-weight:650; font-size:.92rem; color:var(--texto);
-  background:var(--lienzo); border:1px solid var(--borde); border-radius:var(--r-sm); padding:.38rem .6rem;
+  flex:1 1 8rem; min-width:0; font:inherit; font-weight:650; font-size:.95rem; color:var(--texto);
+  background:var(--hueco); border:0; box-shadow:var(--bajo); border-radius:var(--r-sm); padding:.5rem .7rem;
 }
-.horario-cab input[type="text"]:focus{outline:none; border-color:var(--marca)}
-.dias{display:flex; gap:.3rem; flex-wrap:wrap}
-.dia{width:2.1rem; height:2.1rem; border-radius:999px; border:1px solid var(--borde); background:var(--lienzo);
-     color:var(--tenue); font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; flex:none}
-.dia.puesto{background:var(--marca-tenue); border-color:var(--marca); color:var(--marca)}
+.dias{display:flex; gap:.4rem; flex-wrap:wrap}
+.dia{width:2.4rem; height:2.4rem; border-radius:var(--r-sm); border:0; color:var(--suave); font:inherit;
+     font-size:.86rem; font-weight:700; cursor:pointer; flex:none;
+     background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); box-shadow:var(--alto-suave);
+     transition:transform .12s ease, box-shadow .12s ease}
+.dia.puesto{transform:translateY(1px); background:var(--hueco); box-shadow:var(--bajo); color:var(--marca-texto)}
 .tramos{display:grid; gap:var(--sp-2)}
 .tramo-fila{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap}
-.tramo-fila .de{font-size:.78rem; color:var(--tenue); flex:none}
+.tramo-fila .de{font-size:.84rem; color:var(--suave); flex:none}
 .tramo-fila input[type="time"], .tramo-fila select{
-  font:inherit; font-size:.84rem; color:var(--texto); background:var(--lienzo);
-  border:1px solid var(--borde); border-radius:var(--r-sm); padding:.3rem .45rem; min-width:0;
+  font:inherit; font-size:.88rem; color:var(--texto); background:var(--hueco); box-shadow:var(--bajo);
+  border:0; border-radius:var(--r-sm); padding:.4rem .55rem; min-width:0;
 }
-.tramo-fila input[type="time"]{font-variant-numeric:tabular-nums}
-.tramo-fila input:focus, .tramo-fila select:focus{outline:none; border-color:var(--marca)}
-.tramo-fila .quitar{margin-left:auto; background:none; border:0; color:var(--tenue); cursor:pointer;
-                    font:inherit; font-size:1.1rem; line-height:1; padding:.2rem .35rem; border-radius:var(--r-sm)}
-.tramo-fila .quitar:hover{color:var(--mal); background:var(--mal-fondo)}
-.horario-pie{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; font-size:.78rem; color:var(--tenue)}
+.tramo-fila input[type="time"]{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.tramo-fila input:focus, .tramo-fila select:focus, .horario-cab input:focus{outline:2px solid var(--marca); outline-offset:2px}
+.tramo-fila .quitar{margin-left:auto; background:none; border:0; color:var(--suave); cursor:pointer;
+                    font:inherit; font-size:1.15rem; line-height:1; padding:.3rem .45rem; border-radius:var(--r-sm)}
+.tramo-fila .quitar:hover{color:var(--mal-texto); background:var(--mal-fondo)}
+.horario-pie{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; font-size:.84rem; color:var(--suave)}
 
 /* La barra de guardar: aparece cuando hay algo sin guardar y se queda pegada
    abajo, porque los horarios se tocan en el móvil y el botón quedaba fuera. */
 .guardar-barra{position:sticky; bottom:var(--sp-3); z-index:5; display:flex; align-items:center;
-               gap:var(--sp-3); flex-wrap:wrap; padding:var(--sp-3); border-radius:var(--r);
-               background:var(--lienzo); border:1px solid var(--marca-borde); box-shadow:var(--sombra-alta)}
-.guardar-barra .txt{flex:1 1 12rem; min-width:0; font-size:.82rem; color:var(--suave)}
-@media (max-width:640px){
-  .guardar-barra{bottom:calc(4rem + env(safe-area-inset-bottom))}
-}
-
-/* ───────────────────────── móvil ───────────────────────── */
-@media (max-width:640px){
-  .barra-int{padding:var(--sp-2) var(--sp-3); gap:var(--sp-2)}
-  /* En 390 px la barra no daba de sí y los botones se comían el nombre. */
-  .acciones .btn{padding:.34rem .7rem; font-size:.82rem}
-  /* En el móvil la barra solo lleva lo imprescindible: comprobar y salir ya
-     están en Ajustes, y con cuatro botones no cabía nada. */
-  .barra-int .solo-ancho{display:none}
-  .btn.icono{width:1.95rem; height:1.95rem; padding:.3rem}
-  .marca-app img{width:22px; height:22px}
-  .marca-app h1{font-size:.94rem}
-  .contenido{padding:var(--sp-3); gap:var(--sp-3)}
-  .jornada{padding:var(--sp-4) var(--sp-3); gap:var(--sp-3)}
-  .jornada h2{font-size:1.15rem}
-  .jornada .cuando{margin-left:0; width:100%}
-  .cifra{flex:1 1 calc(50% - var(--sp-2)); padding:var(--sp-2) var(--sp-3)}
-  .cifra b{font-size:1.3rem}
-  .envio{padding:var(--sp-3)}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
-}
+               gap:var(--sp-3); flex-wrap:wrap; padding:var(--sp-3) var(--sp-4); border-radius:var(--r-lg);
+               background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); box-shadow:var(--alto)}
+.guardar-barra .txt{flex:1 1 12rem; min-width:0; font-size:.86rem; color:var(--suave)}
 
 /* ───────────────────────── pestañas ─────────────────────────
-   En pantalla grande van bajo la cabecera, como pestañas de toda la vida. En
-   el móvil bajan al pie: es donde llega el pulgar, y así la mano no tapa lo
-   que se está mirando. */
-.pestanas{
-  display:flex; padding:0 var(--sp-4);
-  background:color-mix(in srgb, var(--fondo) 92%, transparent);
-  border-bottom:1px solid var(--borde);
-}
-.pestanas-int{display:flex; gap:var(--sp-1); max-width:var(--ancho); margin:0 auto; width:100%}
+   En pantalla grande, un control segmentado dentro de la barra: carril
+   rebajado y la pestaña elegida en relieve. En el móvil bajan al pie, donde
+   llega el pulgar, como un dock. */
+.pestanas{display:flex; padding:4px; border-radius:16px; background:var(--hueco); box-shadow:var(--bajo); margin:0 auto}
+.pestanas-int{display:flex; gap:2px}
 .pestana{
-  display:flex; align-items:center; gap:.45rem; padding:.7rem .9rem; border:0; background:none;
-  color:var(--tenue); font-size:.86rem; font-weight:600; cursor:pointer; position:relative;
-  border-bottom:2px solid transparent; white-space:nowrap;
-  transition:color .15s ease, border-color .15s ease;
+  display:flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border:0; background:none; border-radius:12px;
+  color:var(--suave); font-size:.88rem; font-weight:600; cursor:pointer; position:relative; white-space:nowrap;
+  transition:color .15s ease, background .15s ease, box-shadow .15s ease;
 }
-.pestana:hover{color:var(--suave)}
-.pestana.activa{color:var(--marca); border-bottom-color:var(--marca)}
+.pestana:hover{color:var(--texto)}
+.pestana.activa{color:var(--texto); background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo));
+                box-shadow:var(--alto-suave)}
+.pestana.activa svg{color:var(--marca-texto)}
 .pestana .globo{
-  min-width:1.15rem; height:1.15rem; padding:0 .3rem; border-radius:999px; font-size:.66rem;
-  font-weight:800; display:grid; place-items:center; background:var(--lienzo-2);
-  border:1px solid var(--borde); color:var(--suave); font-variant-numeric:tabular-nums;
+  min-width:1.25rem; height:1.25rem; padding:0 .35rem; border-radius:999px; font-size:.72rem; font-weight:750;
+  display:grid; place-items:center; background:var(--marca); color:var(--sobre-marca); font-variant-numeric:tabular-nums;
 }
-.pestana.urgente .globo{background:var(--mal-fondo); border-color:var(--mal-borde); color:var(--mal)}
-.pestana.activa .globo{background:var(--marca-tenue); border-color:var(--marca-borde); color:var(--marca)}
+.pestana.urgente .globo{background:var(--mal); color:#1a0503}
 
-@media (max-width:640px){
-  .pestanas{
-    position:fixed; top:auto; bottom:0; left:0; right:0; max-width:none;
-    padding:0 var(--sp-1) env(safe-area-inset-bottom); gap:0;
-    border-top:1px solid var(--borde); background:color-mix(in srgb, var(--fondo) 94%, transparent);
-  }
-  .pestanas-int{gap:0}
-  .pestana{
-    flex:1 1 0; min-width:0; flex-direction:column; gap:.15rem; padding:.45rem .2rem .5rem;
-    border-bottom:0; border-top:2px solid transparent; font-size:.68rem;
-  }
-  .pestana.activa{border-top-color:var(--marca); border-bottom-color:transparent}
-  .pestana .etq{overflow:hidden; text-overflow:ellipsis; max-width:100%}
-  .pestana .globo{position:absolute; top:.2rem; left:50%; margin-left:.3rem}
-  /* hueco para que la barra de abajo no tape el final del contenido */
-  body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
-}
-
-/* ─────────────── el transcurso de la comprobación ───────────────
-   «Actualizar» ya no solo recarga: manda a GitHub comprobar el portal, y eso
-   tarda de veinte segundos a un par de minutos. Sin contarlo, el botón parecía
-   no hacer nada y se pulsaba tres veces. */
-.marcha{display:grid; gap:var(--sp-3); border-left:3px solid var(--marca)}
-.marcha.mal{border-left-color:var(--mal)}
-.marcha.bien{border-left-color:var(--ok)}
-.marcha-cab{display:flex; align-items:baseline; gap:var(--sp-2); flex-wrap:wrap}
-.marcha-cab b{font-size:.95rem; min-width:0}
-.marcha-cab .cuando{margin-left:auto; color:var(--tenue); font-size:.8rem;
+/* ─────────────── el transcurso de la comprobación ─────────────── */
+.marcha{display:grid; gap:var(--sp-3)}
+.marcha-cab{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap}
+.marcha-cab b{font-size:.98rem; min-width:0}
+.marcha-cab .cuando{margin-left:auto; color:var(--suave); font-family:var(--mono); font-size:.8rem;
                     font-variant-numeric:tabular-nums; flex:none}
 .marcha-pasos{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-2)}
-.marcha-pasos .paso{display:grid; gap:6px; min-width:0; font-size:.72rem; color:var(--tenue)}
+.marcha-pasos .paso{display:grid; gap:6px; min-width:0; font-size:.78rem; color:var(--tenue)}
 .marcha-pasos .paso span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .marcha-pasos .paso.hecho,.marcha-pasos .paso.ahora{color:var(--texto)}
-.marcha-pasos .raya{height:4px; border-radius:2px; background:var(--borde)}
-.marcha-pasos .paso.hecho .raya{background:var(--marca)}
+.marcha-pasos .raya{height:8px; border-radius:4px; background:var(--hueco); box-shadow:var(--bajo)}
+.marcha-pasos .paso.hecho .raya{background:var(--marca); box-shadow:0 0 8px color-mix(in srgb,var(--marca) 60%,transparent)}
+.marcha.bien .marcha-pasos .paso .raya{background:var(--ok); box-shadow:0 0 8px color-mix(in srgb,var(--ok) 50%,transparent)}
 .marcha-pasos .paso.ahora .raya{background:linear-gradient(90deg,var(--marca),var(--marca-viva),var(--marca));
                                 background-size:220% 100%; animation:marcha-late 1.2s linear infinite}
 @keyframes marcha-late{to{background-position:220% 0}}
+.marcha.mal{box-shadow:var(--alto), inset 3px 0 0 var(--mal)}
+
+/* ───────────────────────── tamaños intermedios y móvil ───────────────────────── */
+@media (max-width:1060px){
+  .instrumentos{grid-template-columns:minmax(0,1fr) 12.5rem}
+  .cifras{grid-column:1/-1; grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .barra-int{flex-wrap:wrap}
+  .pestanas{order:3; width:100%}
+  .pestanas-int{width:100%} .pestana{flex:1 1 0; justify-content:center}
+}
+@media (max-width:640px){
+  .barra-int{padding:var(--sp-2) var(--sp-3); gap:var(--sp-2); flex-wrap:nowrap}
+  .barra-int .solo-ancho{display:none}
+  .marca-app img{width:34px; height:34px; border-radius:10px}
+  .marca-app h1{font-size:.98rem} .marca-app h1 small{display:none}
+  .btn.icono{width:2.3rem; height:2.3rem}
+  .contenido{padding:var(--sp-3) var(--sp-3) var(--sp-5); gap:var(--sp-4)}
+  .instrumentos{grid-template-columns:minmax(0,1fr); gap:var(--sp-3)}
+  .anillo{display:none}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vidrio{min-height:0; padding:1.1rem 1.15rem}
+  .envio{padding:1rem}
+  .pestanas{
+    position:fixed; top:auto; bottom:calc(8px + env(safe-area-inset-bottom)); left:10px; right:10px; width:auto; margin:0;
+    padding:5px; border-radius:20px; z-index:40;
+    background:var(--lienzo) linear-gradient(180deg,var(--lienzo-alto),var(--lienzo)); box-shadow:var(--alto);
+  }
+  .pestanas-int{gap:2px; width:100%}
+  .pestana{flex:1 1 0; min-width:0; flex-direction:column; gap:.15rem; padding:.45rem .2rem; font-size:.74rem; border-radius:15px}
+  .pestana.activa{background:var(--hueco); box-shadow:var(--bajo)}
+  .pestana .etq{overflow:hidden; text-overflow:ellipsis; max-width:100%}
+  .pestana .globo{position:absolute; top:.2rem; left:50%; margin-left:.35rem}
+  .guardar-barra{bottom:calc(5.2rem + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+}
 @media (max-width:560px){ .marcha-pasos{grid-template-columns:repeat(2,1fr)} }
-@media (prefers-reduced-motion:reduce){ .marcha-pasos .paso.ahora .raya{animation:none} }
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+  .girando .giro,.fases i.ahora,.marcha-pasos .paso.ahora .raya{animation:none}
+}
 
 /* ─────────────── pantalla de arranque ───────────────
    Un segundo con el icono dibujándose solo. No es adorno: la PWA tarda un
@@ -1213,22 +1242,25 @@ function Progreso({estado, pasos}){
   const {paso, incidencia} = analizarEstado(estado);
   const horas = horasDePasos(pasos);
   const entregado = paso === PASOS.length - 1 && !incidencia;
+  const actual = Math.max(0, Math.min(PASOS.length - 1, paso));
+  const donde = (actual + .5) / PASOS.length * 100;
   return (
     <div className="pasos" role="img" aria-label={`Estado: ${estado || 'desconocido'}`}>
-      <div className="via">
-        {PASOS.map((p, i) => (
-          <Fragment key={p.etq}>
-            {i > 0 && <div className={'tramo' + (i <= paso ? ' hecho' : '')} />}
-            <div className={'nodo' + (i < paso || entregado && i === paso ? ' hecho' : '')
-                                   + (i === paso ? ' aqui' : '')} />
-          </Fragment>
-        ))}
+      {/* El mando se para en el centro de la etiqueta del paso en que va; el
+          relleno llega hasta él, o hasta el final si ya está entregado. */}
+      <div className="ranura">
+        <i style={{width: (entregado ? 100 : donde) + '%'}} />
+        <span className="mando" style={{left: donde + '%'}} />
       </div>
       <div className="etiquetas">
         {PASOS.map((p, i) => (
-          <div key={p.etq} className={i <= paso ? 'marcado' : ''}>
+          <div key={p.etq} className={i <= actual ? 'marcado' : 'pendiente'}>
             <div className="etq">{p.etq}</div>
-            {horas[i] && <div className="hora">{horaCorta(horas[i])}</div>}
+            {/* Fecha y hora en dos líneas: en el móvil, «02/12 22:53» de
+                cuatro columnas seguidas se tocaban. */}
+            <div className="hora">{horas[i]
+              ? horaCorta(horas[i]).split(' ').map((t, k) => <span key={k}>{t}</span>)
+              : '—'}</div>
           </div>
         ))}
       </div>
@@ -1712,10 +1744,10 @@ function EditorHorario({horario, onCambio, onBorrar}){
       <div className="horario-pie">
         <button className="enlace" onClick={anadirTramo}>+ Añadir tramo</button>
         <span className="crece" />
-        {!horario.dias.length ? <span style={{color:'var(--mal)'}}>Sin días: no se vigilará.</span>
-         : malFormado ? <span style={{color:'var(--mal)'}}>Hay un tramo que acaba antes de empezar.</span>
+        {!horario.dias.length ? <span style={{color:'var(--mal-texto)'}}>Sin días: no se vigilará.</span>
+         : malFormado ? <span style={{color:'var(--mal-texto)'}}>Hay un tramo que acaba antes de empezar.</span>
          : <span>{cuentaDeHorario(horario)} comprobaciones cada día elegido</span>}
-        <button className="enlace" style={{color:'var(--mal)'}} onClick={onBorrar}>Borrar</button>
+        <button className="enlace" style={{color:'var(--mal-texto)'}} onClick={onBorrar}>Borrar</button>
       </div>
     </div>
   );
@@ -1815,8 +1847,8 @@ function BarraGuardar({sucio, guardando, resultado, error, token, onGuardar, onD
     <div className="guardar-barra">
       <div className="txt">
         {guardando ? 'Guardando en el repositorio… (GitHub tarda medio minuto en levantar la máquina)'
-         : error   ? <span style={{color:'var(--mal)'}}>No se pudo guardar: {error}</span>
-         : resultado ? <span style={{color:'var(--ok)'}}>✓ Ajustes guardados.</span>
+         : error   ? <span style={{color:'var(--mal-texto)'}}>No se pudo guardar: {error}</span>
+         : resultado ? <span style={{color:'var(--ok-texto)'}}>✓ Ajustes guardados.</span>
          : token   ? 'Hay cambios sin guardar.'
                    : 'Hay cambios sin guardar, y este dispositivo no tiene la llave para mandarlos '
                    + 'a GitHub. Copia el texto y pégalo en docs/ajustes.json del repositorio.'}
@@ -1844,9 +1876,9 @@ function Metricas({meta, envios}){
   return (
     <section className="metricas">
       <div className="metrica"><span>Vigilados</span><b>{envios.length}</b></div>
-      <div className="metrica"><span>En curso</span><b style={{color:'var(--marca)'}}>{enCurso}</b></div>
-      <div className="metrica"><span>Entregados</span><b style={{color:'var(--ok)'}}>{entregados}</b></div>
-      <div className="metrica"><span>Incidencias</span><b style={{color: incidencias ? 'var(--mal)' : 'inherit'}}>{incidencias}</b></div>
+      <div className="metrica"><span>En curso</span><b style={{color:'var(--marca-texto)'}}>{enCurso}</b></div>
+      <div className="metrica"><span>Entregados</span><b style={{color:'var(--ok-texto)'}}>{entregados}</b></div>
+      <div className="metrica"><span>Incidencias</span><b style={{color: incidencias ? 'var(--mal-texto)' : 'inherit'}}>{incidencias}</b></div>
       <div className="metrica">
         <span>Última comprobación</span>
         <b style={{fontSize:'1rem'}}>{haceCuanto(meta?.ultima_comprobacion)}</b>
@@ -2012,6 +2044,51 @@ function Marcha({marcha}){
           {url && <a href={url} target="_blank" rel="noopener">ver la ejecución en GitHub</a>}
         </div>
       )}
+    </div>
+  );
+}
+
+/* El anillo: en reposo, cuántas comprobaciones lleva el día de las que tocan;
+   mientras se comprueba, en qué fase va. La perilla del centro lo dice en
+   palabras, que un arco solo no lo lee nadie. */
+function Anillo({marcha, hechas, total}){
+  const vivo = marcha && !['listo', 'error'].includes(marcha.fase);
+  const fase = !vivo ? -1 : marcha.fase === 'lenta' ? 2 : FASES.findIndex(([c]) => c === marcha.fase);
+  const fraccion = vivo ? (fase + 1) / FASES.length : total ? Math.min(1, hechas / total) : 0;
+  const R = 82, largo = 2 * Math.PI * R * .75;
+  const marcas = vivo ? FASES.length : Math.min(total, 24);
+  const punto = i => {
+    const a = (-135 + 270 * (marcas > 1 ? i / (marcas - 1) : 0)) * Math.PI / 180;
+    return [100 + 95 * Math.sin(a), 100 - 95 * Math.cos(a)];
+  };
+  const encendidas = vivo ? fase + 1 : Math.min(hechas, total);
+  return (
+    <div className="anillo tarjeta" role="img"
+         aria-label={vivo ? `Comprobando: ${FASES[fase][1]}` : `${hechas} de ${total} comprobaciones hoy`}>
+      <div className="anillo-caja">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="anillo-arco" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" style={{stopColor:'var(--marca-viva)'}} />
+              <stop offset="1" style={{stopColor:'var(--marca)'}} />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r={R} fill="none" style={{stroke:'var(--hueco)'}} strokeWidth="12"
+                  strokeLinecap="round" strokeDasharray={`${largo} 999`} transform="rotate(135 100 100)" />
+          <circle className="arco" cx="100" cy="100" r={R} fill="none" stroke="url(#anillo-arco)" strokeWidth="8"
+                  strokeLinecap="round" strokeDasharray={`${largo} 999`} strokeDashoffset={largo * (1 - fraccion)}
+                  transform="rotate(135 100 100)" opacity={fraccion ? 1 : 0} />
+          {Array.from({length: marcas}, (_, i) => {
+            const [x, y] = punto(i);
+            return <circle key={i} cx={x} cy={y} r="2.6"
+                           style={{fill: i < encendidas ? 'var(--marca)' : 'var(--borde-fuerte)'}} />;
+          })}
+        </svg>
+        <div className="perilla">
+          <b>{vivo ? `${fase + 1}/${FASES.length}` : total ? `${hechas}/${total}` : '—'}</b>
+          <span>{vivo ? FASES[fase][1] : total ? 'comprobaciones hoy' : 'hoy no se vigila'}</span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -2226,6 +2303,33 @@ function Panel({datos, token, onActualizar, onSalir, recargando, marcha, ajustes
   const avisosPuestos = CLASES_AVISO.filter(([k]) => borrador.avisos[k]).length;
   const hoyToca = momentosDelDia(borrador, ahoraEnEspana().dia);
 
+  /* Lo que dice el vidrio: una cifra y lo que significa, lo que queda del día
+     y, mientras se comprueba, en qué fase va. */
+  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+  const [cifraGrande, fraseGrande] = cuenta.incidencias
+      ? [cuenta.incidencias, cuenta.incidencias === 1 ? 'envío con incidencia' : 'envíos con incidencia']
+      : cuenta.activos
+        ? [cuenta.activos, cuenta.activos === 1 ? 'envío en camino' : 'envíos en camino']
+        : envios.length ? [0, 'en camino · todo entregado'] : [0, 'envíos vigilados todavía'];
+  const resumenDia = [
+    cuenta.incidencias && cuenta.activos > cuenta.incidencias
+      ? plural(cuenta.activos - cuenta.incidencias, 'más en camino', 'más en camino') : '',
+    cuenta.recientes ? plural(cuenta.recientes, 'entregado estos días', 'entregados estos días') : '',
+    plural(envios.length, 'vigilado', 'vigilados'),
+  ].filter(Boolean).join(' · ');
+  const {reloj: relojAhora} = ahoraEnEspana();
+  const siguiente = hoyToca.find(m => m > relojAhora) ?? null;
+  const hoyEnEspana = new Date().toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'});
+  const hechasHoy = ejecuciones.filter(e =>
+    new Date(e.ts).toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'}) === hoyEnEspana).length;
+  const faseActual = !marcha ? null
+    : marcha.fase === 'lenta' ? 2 : FASES.findIndex(([c]) => c === marcha.fase);
+  const claseFase = i => {
+    if (marcha && marcha.fase === 'error') return i === 0 ? 'mal' : '';
+    if (faseActual === null || marcha.fase === 'listo') return i === 3 ? 'ok' : 'on';
+    return i < faseActual ? 'on' : i === faseActual ? 'on ahora' : '';
+  };
+
   /* «Recientes» y no «Entregados»: en Inicio no hay una categoría de cerrados,
      hay envíos de estos días, entregados o no. Y la cifra cuenta los que están
      de verdad en esta pantalla, no los de todo el archivo. */
@@ -2243,9 +2347,31 @@ function Panel({datos, token, onActualizar, onSalir, recargando, marcha, ajustes
         <div className="barra-int">
           <div className="marca-app">
             <img src="icono.svg" alt="" />
-            <h1>ShipmentMonitor</h1>
+            <h1>ShipmentMonitor<small>Muestras biológicas · DinaPaqWeb</small></h1>
           </div>
-          <div className="crece" />
+
+          {/* ─── pestañas ───
+              Cuatro sitios, no una lista infinita hacia abajo. En pantalla
+              grande, un control segmentado aquí mismo; en el móvil bajan al pie,
+              al alcance del pulgar (ver .pestanas en el estilo). */}
+          <nav className="pestanas" role="tablist" aria-label="Secciones">
+            <div className="pestanas-int">
+            {PESTANAS.map(([clave, etq]) => {
+              const aviso = sinVer[clave];
+              return (
+                <button key={clave} role="tab" aria-selected={pestana === clave}
+                        className={'pestana' + (pestana === clave ? ' activa' : '')
+                                   + (clave === 'inicio' && aviso && cuenta.incidencias ? ' urgente' : '')}
+                        onClick={() => setPestana(clave)}>
+                  <IconoPestana nombre={clave} />
+                  <span className="etq">{etq}</span>
+                  {aviso > 0 && <span className="globo">{aviso > 99 ? '99+' : aviso}</span>}
+                </button>
+              );
+            })}
+            </div>
+          </nav>
+
           <div className="acciones">
             <button className="btn icono" aria-label={oscuroAhora ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
                     title={oscuroAhora ? 'Tema claro' : 'Tema oscuro'}
@@ -2265,40 +2391,22 @@ function Panel({datos, token, onActualizar, onSalir, recargando, marcha, ajustes
                 </svg>
               )}
             </button>
-            <button className="btn primario" onClick={() => onActualizar()}
+            <button className={'btn primario' + (enMarcha || recargando ? ' girando' : '')}
+                    onClick={() => onActualizar()}
                     disabled={recargando || enMarcha}
                     title={token
                       ? 'Recarga los datos y pone el monitor a comprobar el portal ahora mismo'
                       : 'Vuelve a bajar los datos publicados'}>
-              {enMarcha ? 'Comprobando…' : recargando ? 'Actualizando…' : 'Actualizar'}
+              <svg className="giro" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                   strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" />
+              </svg>
+              <span>{enMarcha ? 'Comprobando…' : recargando ? 'Actualizando…' : 'Actualizar'}</span>
             </button>
           </div>
         </div>
       </header>
-
-      <nav className="pestanas" role="tablist" aria-label="Secciones">
-        <div className="pestanas-int">
-        {PESTANAS.map(([clave, etq]) => {
-          const aviso = sinVer[clave];
-          return (
-            <button key={clave} role="tab" aria-selected={pestana === clave}
-                    className={'pestana' + (pestana === clave ? ' activa' : '')
-                               + (clave === 'inicio' && aviso && cuenta.incidencias ? ' urgente' : '')}
-                    onClick={() => setPestana(clave)}>
-              <IconoPestana nombre={clave} />
-              <span className="etq">{etq}</span>
-              {aviso > 0 && <span className="globo">{aviso > 99 ? '99+' : aviso}</span>}
-            </button>
-          );
-        })}
-        </div>
-      </nav>
       </div>
-
-      {/* ─── pestañas ───
-          Cuatro sitios, no una lista infinita hacia abajo: lo del día, lo
-          archivado, lo que ha cambiado y los ajustes. En el móvil van abajo,
-          al alcance del pulgar; en pantalla grande, bajo la cabecera. */}
 
       <main className="contenido">
         <Marcha marcha={marcha} />
@@ -2329,24 +2437,38 @@ function Panel({datos, token, onActualizar, onSalir, recargando, marcha, ajustes
         {/* ─────────────── INICIO ─────────────── */}
         {pestana === 'inicio' && (
           <Fragment>
-            <section className="tarjeta jornada">
-              <div className="jornada-titular">
-                <span className={'faro ' + tono} />
-                <h2>{titular}</h2>
-                <span className="cuando">Comprobado {haceCuanto(meta.ultima_comprobacion)}</span>
+            <section className="instrumentos" aria-label="Estado del día">
+              <div className={'vidrio ' + tono} aria-live="polite">
+                <div className="vidrio-linea">
+                  <span className="mono"><span className={'led ' + tono} />
+                    {enMarcha ? 'COMPROBACIÓN EN MARCHA' : 'ESTADO · HOY'}</span>
+                  <span>Comprobado {haceCuanto(meta.ultima_comprobacion)}</span>
+                </div>
+                <div className="grande"><b>{cifraGrande}</b><span>{fraseGrande}</span></div>
+                <div style={{display:'grid', gap:'var(--sp-3)'}}>
+                  <div className="fases" aria-hidden="true">
+                    {FASES.map(([clave], i) => <i key={clave} className={claseFase(i)} />)}
+                  </div>
+                  <div className="vidrio-linea">
+                    <span>{resumenDia}</span>
+                    <span>{siguiente !== null ? `Siguiente ${aReloj(siguiente)}` : 'Sin más comprobaciones hoy'}</span>
+                  </div>
+                </div>
               </div>
+
+              <Anillo marcha={marcha} hechas={hechasHoy} total={hoyToca.length} />
 
               <div className="cifras">
                 {CIFRAS.map(([clave, etq, valor, color]) => (
-                  <button key={clave} className={'cifra ' + color + (filtro === clave ? ' activa' : '')}
-                          aria-pressed={filtro === clave} onClick={() => setFiltro(clave)}>
-                    <b>{valor}</b><span>{etq}</span>
+                  <button key={clave} className={'cifra' + (filtro === clave && clave !== 'todos' ? ' activa' : '')}
+                          aria-pressed={filtro === clave && clave !== 'todos'} onClick={() => setFiltro(filtro === clave ? 'todos' : clave)}>
+                    <b>{valor}</b><span><span className={'led ' + color} />{etq}</span>
                   </button>
                 ))}
               </div>
-
-              <Buscador valor={busqueda} onCambio={setBusqueda} />
             </section>
+
+            <Buscador valor={busqueda} onCambio={setBusqueda} />
 
             <Seccion titulo={principales.length ? 'En camino' : 'Envíos recientes'}
                      cuenta={principales.length || cerrados.length} primaria plegable={false}>
