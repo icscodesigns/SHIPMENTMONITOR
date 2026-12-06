@@ -92,7 +92,10 @@ def main() -> int:
         log.error("Falta el Secret CLAVE_PANEL: sin él no se pueden cifrar los datos publicados")
         return 2
 
-    estado = est.cargar()
+    try:
+        estado = est.cargar()
+    except est.ClaveCambiada:
+        estado = est.empezar_tras_cambio_de_clave()
 
     try:
         if args.demo:

@@ -57,6 +57,7 @@ jobs:
           DINAPAQ_SEL_CLIENTE:   ${{ vars.DINAPAQ_SEL_CLIENTE }}
           DINAPAQ_SEL_PASSWORD:  ${{ vars.DINAPAQ_SEL_PASSWORD }}
           CLAVE_PANEL:           ${{ secrets.CLAVE_PANEL }}
+          CLAVE_PANEL_ANTERIOR:  ${{ secrets.CLAVE_PANEL_ANTERIOR }}
           # Avisos push directos al dispositivo (canal principal)
           VAPID_PRIVADA:         ${{ secrets.VAPID_PRIVADA }}
           VAPID_CONTACTO:        ${{ secrets.VAPID_CONTACTO }}

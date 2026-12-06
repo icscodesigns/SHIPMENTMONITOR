@@ -6,6 +6,8 @@ memoria entre ejecuciones del workflow y fuente de datos del panel.
 from __future__ import annotations
 
 import json
+import logging
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,12 +15,18 @@ from monitor import config
 from monitor.cifrado import cifrar, descifrar
 from monitor.parser import diferencias
 
+log = logging.getLogger(__name__)
+
 
 def ahora() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 VACIO = {"version": 1, "envios": {}, "eventos": [], "ejecuciones": [], "meta": {}}
+
+
+class ClaveCambiada(RuntimeError):
+    """docs/datos.json no abre con la CLAVE_PANEL (ni con la anterior)."""
 
 
 def cargar(ruta: Path | None = None, password: str | None = None) -> dict:
@@ -38,17 +46,44 @@ def cargar(ruta: Path | None = None, password: str | None = None) -> dict:
     candidatas = [password]
     if password is not None and config.CLAVE_PANEL_CRUDA not in candidatas:
         candidatas.append(config.CLAVE_PANEL_CRUDA)
+    # Y la anterior, si se acaba de cambiar: abrir con ella es lo que permite
+    # rotar la contraseña sin perder el historial (`guardar` lo resella).
+    if password is not None and config.CLAVE_PANEL_ANTERIOR and config.CLAVE_PANEL_ANTERIOR not in candidatas:
+        candidatas.append(config.CLAVE_PANEL_ANTERIOR)
 
     for candidata in candidatas:
         try:
-            return descifrar(sobre, candidata)
+            estado = descifrar(sobre, candidata)
         except Exception:  # noqa: BLE001
             continue
+        if candidata == config.CLAVE_PANEL_ANTERIOR and candidata != password:
+            log.info("docs/datos.json estaba cifrado con la CLAVE_PANEL anterior: se vuelve a sellar con la nueva")
+        return estado
 
-    raise RuntimeError(
+    raise ClaveCambiada(
         "No se pudo descifrar docs/datos.json: la CLAVE_PANEL no coincide con la que "
         "generó el fichero. Cambia el Secret o borra el fichero para empezar de cero."
     )
+
+
+def empezar_tras_cambio_de_clave(ruta: Path | None = None) -> dict:
+    """Cuando datos.json no abre con ninguna clave conocida.
+
+    Antes esto paraba el monitor en seco: cada comprobación fallaba al leer su
+    propio historial, el fichero nunca se volvía a escribir con la clave nueva
+    y el panel tampoco abría con ella. Un callejón sin salida.
+
+    Ahora se aparta el fichero ilegible a datos.anterior.json —por si aparece
+    la contraseña vieja— y se empieza de cero. Se pierde el historial de
+    novedades, no los envíos: la siguiente lectura del portal los trae todos, y
+    como es un primer arranque no se avisa de ninguno como «nuevo».
+    """
+    ruta = ruta or config.FICHERO_DATOS
+    if ruta.exists():
+        shutil.copyfile(ruta, ruta.with_name("datos.anterior.json"))
+    log.warning("docs/datos.json no abre con la CLAVE_PANEL actual ni con CLAVE_PANEL_ANTERIOR: "
+                "se aparta a datos.anterior.json y se empieza de cero con la clave nueva")
+    return json.loads(json.dumps(VACIO))
 
 
 def guardar(estado: dict, ruta: Path | None = None, password: str | None = None) -> None:

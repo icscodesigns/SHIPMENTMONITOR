@@ -55,6 +55,8 @@ def _correr(tmp_path, *, evento, hora, minutos_max=320, ajustes=None, dia=1):
         "#!/bin/bash\n"
         'case "$*" in\n'
         f'  *monitor.horario*) exec "{Path(sys.executable).as_posix()}" "$@" ;;\n'
+        # el resellado del permiso del panel no es una comprobación del portal
+        "  *monitor.disparo*) exit 0 ;;\n"
         "esac\n"
         f'echo "comprobado" >> {reg}\nexit 0\n', encoding="utf-8")
     (falso / "git").write_text("#!/bin/bash\nexit 0\n", encoding="utf-8")

@@ -182,8 +182,10 @@ img{max-width:100%}
 
 /* ───────────────────────── acceso ───────────────────────── */
 .acceso{min-height:100dvh; display:grid; place-items:center; padding:var(--sp-5)}
-.acceso-caja{width:min(26rem,100%); display:grid; gap:var(--sp-4); padding:var(--sp-6) var(--sp-5); border-radius:var(--r-xl)}
-.acceso-cabecera{display:grid; justify-items:center; gap:var(--sp-2); text-align:center; margin-bottom:var(--sp-2)}
+.acceso-caja{width:min(27rem,100%); display:grid; gap:var(--sp-5); padding:2.25rem 1.75rem 1.75rem; border-radius:var(--r-xl)}
+.acceso-cabecera{display:grid; justify-items:center; gap:.6rem; text-align:center}
+.acceso-cabecera img{margin-bottom:.35rem}
+@media (max-width:420px){ .acceso{padding:var(--sp-3)} .acceso-caja{padding:1.75rem 1.25rem 1.25rem} }
 .acceso-cabecera img{width:60px; height:60px; border-radius:16px;
                      box-shadow:0 8px 18px -6px color-mix(in srgb,var(--marca) 65%,transparent)}
 .acceso-cabecera h1{font-size:1.6rem; font-weight:700; letter-spacing:-.03em}
@@ -197,8 +199,15 @@ img{max-width:100%}
 .campo input:focus{outline:2px solid var(--marca); outline-offset:2px}
 .pista{font-size:.8rem; color:var(--tenue); line-height:1.5}
 .pista code{font-family:var(--mono); font-size:.95em; background:var(--hueco); border-radius:6px; padding:0 .3rem}
-.recordar{display:flex; gap:var(--sp-2); align-items:flex-start; font-size:.88rem; cursor:pointer}
-.recordar input{accent-color:var(--marca); width:1.05rem; height:1.05rem; margin-top:.15rem}
+/* El formulario respira: sin este hueco, la pista, «Recordar», el error y el
+   botón quedaban pegados unos a otros. */
+.acceso form{display:grid; gap:1.25rem}
+.acceso .pista{margin-top:.1rem}
+.acceso .btn.bloque{min-height:2.9rem; font-size:.95rem; margin-top:.25rem}
+.acceso .aviso{font-size:.88rem}
+.recordar{display:flex; gap:.65rem; align-items:flex-start; font-size:.9rem; cursor:pointer;
+          padding:.75rem .85rem; border-radius:var(--r); background:var(--lienzo-2); box-shadow:var(--bajo)}
+.recordar input{accent-color:var(--marca); width:1.1rem; height:1.1rem; margin:.12rem 0 0; flex:none}
 .recordar span span{display:block; color:var(--tenue); font-size:.8rem; font-weight:400}
 .recordar b{font-weight:650}
 
@@ -812,7 +821,8 @@ async function bajarSobre(){
 async function cargarDatos(password){
   const sobre = await bajarSobre();
   if (!sobre.datos) return sobre;                 // fichero en claro (modo demo)
-  return descifrarTolerante(sobre, password);
+  try { return await descifrarTolerante(sobre, password); }
+  catch (e) { e.sellado = sobre.ts || ''; throw e; }   // cuándo se cifró: lo cuenta el acceso
 }
 
 /* ─────────────────── arrancar la vigilancia desde aquí ───────────────────
@@ -1192,7 +1202,15 @@ function Acceso({onEntrar}){
       if (recordar) guardar(CLAVE_GUARDADA, password); else olvidar(CLAVE_GUARDADA);
       onEntrar(password, datos);
     }catch(err){
-      setError(err.clave ? 'Esa no es la contraseña del panel.' : err.message);
+      /* Al cambiar CLAVE_PANEL, los datos publicados siguen cifrados con la
+         anterior hasta que el monitor vuelve a comprobar. Decir solo «no es la
+         contraseña» con la contraseña recién puesta era desconcertante. */
+      setError(!err.clave ? err.message
+        : 'Esa contraseña no abre los datos.' + (err.sellado
+          ? ` Los que hay ahora se cifraron el ${fmtFecha(err.sellado)}. Si has cambiado CLAVE_PANEL `
+            + 'después, siguen con la contraseña anterior hasta la próxima comprobación del monitor: '
+            + 'entra con la anterior, o lanza el workflow desde GitHub › Actions.'
+          : ''));
     }finally{ setCargando(false); }
   };
 
@@ -2560,6 +2578,10 @@ function Panel({datos, token, onActualizar, onSalir, recargando, marcha, ajustes
                   cambian aquí mismo, en «Horarios de vigilancia».
                   {token && ' El botón «Actualizar» de arriba recarga los datos y, de paso, manda comprobar'
                           + ' el portal ahora mismo; si al abrir la app ve que lleva parado, lo hace él solo.'}
+                  {!token && ' Ahora mismo «Actualizar» solo recarga: el permiso para lanzar comprobaciones'
+                           + ' (docs/disparo.json) no abre con esta contraseña. Pasa justo después de cambiar'
+                           + ' CLAVE_PANEL y se arregla solo en la próxima comprobación si existe el Secret'
+                           + ' CLAVE_PANEL_ANTERIOR con la contraseña de antes.'}
                 </div>
                 <div className="acciones">
                   {token && (

@@ -251,7 +251,7 @@ Abre la ejecución y mira el paso **«Consultar el portal»**:
 | *«sigue mostrando el formulario de acceso»* | Las credenciales no le valieron al portal. Revisa `DINAPAQ_USUARIO` y `DINAPAQ_PASSWORD`, y **borra `DINAPAQ_CLIENTE`** si tu portal solo pide un usuario. |
 | *«no se reconoció ninguna tabla de envíos»* | Entró bien pero se quedó en otra pantalla, o los títulos de las columnas no coinciden con los que conoce. Define la variable `DINAPAQ_URL_LISTADO`. La ejecución adjunta un artefacto llamado **capturas** con el HTML y una imagen de lo que vio: con eso se ajustan los sinónimos de columna de `monitor/parser.py` en cinco minutos. Se descarga desde la propia página de la ejecución, al final del todo. |
 | *«Faltan Secrets»* | Faltan `DINAPAQ_USUARIO` o `DINAPAQ_PASSWORD`. |
-| *«No se pudo descifrar docs/datos.json»* | La `CLAVE_PANEL` no coincide con la que generó el fichero. O restauras la contraseña buena, o borras `docs/datos.json` del repositorio para empezar de cero. |
+| *«docs/datos.json no abre con la CLAVE_PANEL actual…»* (aviso, no error) | Has cambiado `CLAVE_PANEL` sin crear `CLAVE_PANEL_ANTERIOR`. El monitor ya no se para: aparta el fichero viejo a `docs/datos.anterior.json` y empieza de cero con la clave nueva. Mira «Cambiar la contraseña del panel». |
 
 Ese es el único punto con incertidumbre real de todo el proyecto: las pruebas
 corren contra un portal de mentira incluido en el código, así que que el monitor
@@ -287,6 +287,26 @@ cambiaste después de generar el fichero, o no es la misma que escribes. Se
 arregla poniendo en el Secret la contraseña con la que se cifró, o borrando
 `docs/datos.json` del repositorio para empezar de cero (pierdes el historial de
 novedades, nada más).
+
+### Cambiar la contraseña del panel
+
+Lo ya publicado —los datos y el permiso del botón «Actualizar»— sigue cifrado
+con la contraseña de antes hasta que el monitor vuelve a comprobar. Para que esa
+comprobación lo vuelva a sellar con la nueva **sin perder el historial**:
+
+1. En *Settings → Secrets and variables → Actions*, cambia `CLAVE_PANEL` a la
+   contraseña nueva.
+2. Crea otro Secret, `CLAVE_PANEL_ANTERIOR`, con la contraseña **de antes**.
+3. Espera a la siguiente comprobación, o lánzala en *Actions → Monitor de
+   envíos → Run workflow*. Desde ese momento el panel abre con la nueva.
+4. Cuando ya entres con la nueva, borra `CLAVE_PANEL_ANTERIOR`.
+
+Mientras no pase esa comprobación, el panel solo abre con la anterior, y te lo
+dice al rechazar la nueva. Si te saltas el paso 2, nada se bloquea: el monitor
+aparta el fichero viejo a `docs/datos.anterior.json` y empieza de cero (pierdes
+el historial de novedades, no los envíos), pero el botón «Actualizar» no podrá
+lanzar comprobaciones hasta volver a sellar su permiso con
+`herramientas/cifrar_secreto.py`.
 
 ### El aviso de prueba no llega al móvil
 

@@ -78,6 +78,13 @@ HILOS_DETALLE = max(1, min(_int("DINAPAQ_HILOS_DETALLE", 6), 12))
 CLAVE_PANEL_CRUDA = os.environ.get("CLAVE_PANEL", "")
 CLAVE_PANEL = CLAVE_PANEL_CRUDA.strip()
 
+# Al cambiar CLAVE_PANEL, lo ya publicado sigue cifrado con la anterior: sin
+# ella el monitor no puede leer su propio historial ni el permiso de arranque
+# del panel (docs/disparo.json). Con este Secret opcional, la siguiente
+# comprobación abre todo con la vieja y lo vuelve a sellar con la nueva; una
+# vez hecho, se puede borrar.
+CLAVE_PANEL_ANTERIOR = os.environ.get("CLAVE_PANEL_ANTERIOR", "").strip()
+
 # --- Avisos push al propio dispositivo (canal principal) ---
 # Par de claves VAPID: la pública vive en docs/push-config.js (la lee la PWA) y
 # la privada es un Secret. Se generan una sola vez con:

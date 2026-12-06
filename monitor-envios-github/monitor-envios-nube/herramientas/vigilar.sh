@@ -68,6 +68,10 @@ guardar() {
     # -f a propósito: el .gitignore esconde este fichero para que los datos de
     # demostración no se suban por descuido; aquí es justo lo que hay que guardar.
     git add -f docs/datos.json
+    # Tras un cambio de CLAVE_PANEL: el permiso del panel resellado y, si el
+    # historial no se pudo abrir, la copia apartada por si aparece la clave vieja.
+    git add docs/disparo.json 2>/dev/null || true
+    [ -f docs/datos.anterior.json ] && git add -f docs/datos.anterior.json
     if git diff --staged --quiet; then echo "  sin cambios que guardar"; return 0; fi
     git commit --quiet -m "datos: $(date -u +%Y-%m-%dT%H:%MZ)"
     if git push --quiet origin "HEAD:${GITHUB_REF_NAME}"; then echo "  datos guardados"; return 0; fi
@@ -109,6 +113,9 @@ cerrar() {
 
 dia=$(dia_ahora)
 refrescar_ajustes
+# El permiso del panel para lanzar comprobaciones, sellado con la clave vigente
+# (se guarda junto con los datos en la primera comprobación).
+"$PYTHON" -m monitor.disparo || true
 resumen_horario "$dia"
 read -r accion resto <<< "$(que_hacer "$dia" "$(reloj_ahora)")"
 # Si la consulta del horario se rompiera, mejor vigilar de más que pasarse el día
