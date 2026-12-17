@@ -85,6 +85,12 @@ CLAVE_PANEL = CLAVE_PANEL_CRUDA.strip()
 # vez hecho, se puede borrar.
 CLAVE_PANEL_ANTERIOR = os.environ.get("CLAVE_PANEL_ANTERIOR", "").strip()
 
+# El token de GitHub con el que el panel lanza comprobaciones y guarda ajustes.
+# Si está como Secret, el monitor sella con él docs/disparo.json usando la
+# CLAVE_PANEL vigente: cambiar la contraseña deja de romper el botón
+# «Actualizar», y renovar el token es cambiar este Secret y nada más.
+TOKEN_PANEL = os.environ.get("TOKEN_PANEL", "").strip()
+
 # --- Avisos push al propio dispositivo (canal principal) ---
 # Par de claves VAPID: la pública vive en docs/push-config.js (la lee la PWA) y
 # la privada es un Secret. Se generan una sola vez con:

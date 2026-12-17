@@ -122,6 +122,8 @@ jobs:
           # Solo al cambiar CLAVE_PANEL: la de antes, para volver a sellar lo
           # publicado sin perder el historial. Después se puede borrar.
           CLAVE_PANEL_ANTERIOR:  ${{ secrets.CLAVE_PANEL_ANTERIOR }}
+          # El token del panel: con él, docs/disparo.json se sella solo.
+          TOKEN_PANEL:           ${{ secrets.TOKEN_PANEL }}
           # Avisos push directos al dispositivo (canal principal)
           VAPID_PRIVADA:         ${{ secrets.VAPID_PRIVADA }}
           VAPID_CONTACTO:        ${{ secrets.VAPID_CONTACTO }}

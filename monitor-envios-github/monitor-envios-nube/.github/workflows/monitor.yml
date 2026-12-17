@@ -58,6 +58,8 @@ jobs:
           DINAPAQ_SEL_PASSWORD:  ${{ vars.DINAPAQ_SEL_PASSWORD }}
           CLAVE_PANEL:           ${{ secrets.CLAVE_PANEL }}
           CLAVE_PANEL_ANTERIOR:  ${{ secrets.CLAVE_PANEL_ANTERIOR }}
+          # El token del panel: con él, docs/disparo.json se sella solo.
+          TOKEN_PANEL:           ${{ secrets.TOKEN_PANEL }}
           # Avisos push directos al dispositivo (canal principal)
           VAPID_PRIVADA:         ${{ secrets.VAPID_PRIVADA }}
           VAPID_CONTACTO:        ${{ secrets.VAPID_CONTACTO }}

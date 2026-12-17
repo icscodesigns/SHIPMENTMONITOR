@@ -87,3 +87,20 @@ def test_sin_la_anterior_el_permiso_se_deja_y_se_avisa(monkeypatch, tmp_path):
 
     assert disparo.resellar(ruta=fichero) == "ilegible"
     assert fichero.read_text(encoding="utf-8") == original
+
+
+def test_con_token_panel_se_sella_aunque_no_abra_con_ninguna(monkeypatch, tmp_path):
+    """El caso real: se cambió la contraseña sin CLAVE_PANEL_ANTERIOR."""
+    fichero = tmp_path / "disparo.json"
+    fichero.write_text(json.dumps(cifrar({"token": "viejo"}, "vieja")), encoding="utf-8")
+    _, disparo = con_claves(monkeypatch, "nueva")
+    assert disparo.resellar(ruta=fichero, token="tok-nuevo") == "resellado"
+    assert descifrar(json.loads(fichero.read_text(encoding="utf-8")), "nueva") == {"token": "tok-nuevo"}
+    assert disparo.resellar(ruta=fichero, token="tok-nuevo") == "al día"
+
+
+def test_con_token_panel_se_crea_si_falta(monkeypatch, tmp_path):
+    fichero = tmp_path / "disparo.json"
+    _, disparo = con_claves(monkeypatch, "nueva")
+    assert disparo.resellar(ruta=fichero, token="tok") == "creado"
+    assert descifrar(json.loads(fichero.read_text(encoding="utf-8")), "nueva") == {"token": "tok"}

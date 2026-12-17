@@ -290,6 +290,13 @@ novedades, nada más).
 
 ### Cambiar la contraseña del panel
 
+> **Lo más cómodo: crea una vez el Secret `TOKEN_PANEL`** con el token de GitHub
+> que usa el panel (permisos *Contents* y *Actions* de lectura y escritura). Con
+> él, el monitor vuelve a sellar `docs/disparo.json` con la `CLAVE_PANEL`
+> vigente cada vez que hace falta, y el botón «Actualizar» y el guardado de
+> ajustes no se rompen al cambiar la contraseña. Renovar el token es cambiar
+> ese Secret y nada más.
+
 Lo ya publicado —los datos y el permiso del botón «Actualizar»— sigue cifrado
 con la contraseña de antes hasta que el monitor vuelve a comprobar. Para que esa
 comprobación lo vuelva a sellar con la nueva **sin perder el historial**:
